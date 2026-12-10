@@ -116,23 +116,16 @@ export function UpgradeModal({ visible, onClose, feature, currentLimit }: Upgrad
 
           <View style={styles.buttonRow}>
             <Button title={t('common.cancel')} variant="ghost" onPress={onClose} style={styles.flex} />
-            {Platform.OS !== 'ios' && (
-              <Button
-                title={t('upgrade.seePlans')}
-                icon="sparkles-outline"
-                onPress={() => {
-                  onClose();
-                  Linking.openURL('https://storno.ro/pricing');
-                }}
-                style={styles.flex}
-              />
-            )}
+            <Button
+              title={t('upgrade.seePlans')}
+              icon="sparkles-outline"
+              onPress={() => {
+                onClose();
+                Linking.openURL('https://storno.ro/pricing');
+              }}
+              style={styles.flex}
+            />
           </View>
-          {Platform.OS === 'ios' && (
-            <ThemedText variant="footnote" style={[styles.centered, { marginTop: spacing.sm }]}>
-              {t('upgrade.manageOnWeb')}
-            </ThemedText>
-          )}
         </View>
       </View>
     </Modal>

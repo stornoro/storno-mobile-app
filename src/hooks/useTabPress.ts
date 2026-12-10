@@ -10,7 +10,7 @@ import { tabEvents } from '../utils/tabEvents';
  */
 export function useTabPress(
   tabName: string,
-  flatListRef: React.RefObject<FlashListRef<any>>,
+  flatListRef: React.RefObject<FlashListRef<any> | null>,
   refetch: () => void,
 ) {
   const scrollOffset = useRef(0);

@@ -688,12 +688,12 @@ export default function InvoiceDetailScreen() {
       )}
 
       {/* Refunded banner: this invoice was refunded */}
-      {invoice.refundInvoices?.length > 0 && (
+      {!!invoice.refundInvoices?.length && (
         <DetailNotice
           tone="warning"
           icon="close-circle-outline"
           text={t('invoices.refundedBanner')}
-          actions={invoice.refundInvoices.map((refundInv: any) => ({
+          actions={(invoice.refundInvoices ?? []).map((refundInv) => ({
             label: `${t('invoices.refundedLink')} ${refundInv.number}`,
             icon: 'open-outline' as const,
             onPress: () => router.push({ pathname: '/(tabs)/invoices/[uuid]', params: { uuid: refundInv.id } }),

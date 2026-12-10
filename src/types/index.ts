@@ -423,6 +423,11 @@ export interface Payment {
 
 export interface Invoice {
   id: string
+  /** Set on a refund (storno) invoice: the invoice it reverses. */
+  parentDocumentId?: string | null
+  parentDocumentNumber?: string | null
+  /** Refund invoices issued against this one. */
+  refundInvoices?: { id: string; number: string }[]
   documentType: DocumentType
   status: DocumentStatus
   direction: InvoiceDirection | null
@@ -1086,6 +1091,9 @@ export interface RecurringInvoiceLine {
 
 export interface RecurringInvoice {
   id: string
+  /** Receiver typed by hand, when the invoice has no saved client. */
+  receiverCif?: string | null
+  receiverName?: string | null
   reference: string | null
   isActive: boolean
   documentType: string

@@ -38,6 +38,7 @@ const SYNC_PAIRS = [
   { src: 'widgets/Shared', dest: 'StornoShared', label: 'Shared (App Group + model)' },
 ]
 
+/** @param {string[]} missing */
 const MANUAL_SETUP = (missing) => `
 [33m[withStornoWatchTarget][0m One or more native targets aren't in the Xcode project yet:
 ${missing.map((m) => `  - ${m}`).join('\n')}
@@ -74,6 +75,10 @@ After this, every prebuild keeps the four target folders aligned with
 mobile/{watchos,widgets}/.
 `
 
+/**
+ * @param {string} src
+ * @param {string} dest
+ */
 function copyDirectory(src, dest) {
   fs.mkdirSync(dest, { recursive: true })
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
@@ -87,6 +92,11 @@ function copyDirectory(src, dest) {
   }
 }
 
+/**
+ * @param {string} iosRoot
+ * @param {string} projectName
+ * @param {string} targetName
+ */
 function projectHasTarget(iosRoot, projectName, targetName) {
   const pbxproj = path.join(iosRoot, `${projectName}.xcodeproj`, 'project.pbxproj')
   if (!fs.existsSync(pbxproj)) return false
@@ -94,6 +104,7 @@ function projectHasTarget(iosRoot, projectName, targetName) {
   return contents.includes(targetName)
 }
 
+/** @param {import('@expo/config-plugins').ExportedConfig} config */
 const withStornoWatchTarget = (config) =>
   withDangerousMod(config, [
     'ios',
