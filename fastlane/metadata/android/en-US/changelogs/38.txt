@@ -1,0 +1,1 @@
+Header Back button works on every screen, receipts for cash payments, translated units of measure, bug fixes.

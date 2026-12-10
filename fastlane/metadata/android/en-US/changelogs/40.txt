@@ -1,0 +1,1 @@
+New look on every screen, with grouped lists and a floating tab bar. Modules turned off on the web are hidden in the app too. Bug fixes.

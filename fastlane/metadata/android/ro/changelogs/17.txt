@@ -1,0 +1,6 @@
+• Nou: ore de liniste — notificarile push sunt mute intre 22:00 si 08:00 (in fusul tau orar); pot fi dezactivate
+• Nou: stare livrare push pe fiecare notificare ("Livrat", "Push silentios", motivul erorii) ca sa intelegi de ce nu a sunat telefonul
+• Nou: alegi categoria direct la editarea produsului si poti crea categorii noi din acelasi formular
+• Nou: e-Factura — buton "Activeaza sincronizarea" langa "Sincronizeaza acum"; scurtatura "Conecteaza ANAF" cand token-ul lipseste; lipire token din clipboard
+• Imbunatatire: data afisata in limba aplicatiei (Romana / Engleza), nu mai ramane in romana cand schimbi limba
+• Fix: traduceri lipsa la fluxul de activare sincronizare

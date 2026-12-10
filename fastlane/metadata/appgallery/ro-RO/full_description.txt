@@ -1,0 +1,53 @@
+Storno.ro este platforma completa de facturare si gestiune pentru afacerea ta.
+
+Emite facturi, avize de insotire, chitante, facturi proforma si facturi recurente — totul de pe telefonul sau tableta ta. Sincronizeaza automat cu sistemul ANAF e-Factura (SPV) si gestioneaza clienti, furnizori si produse intr-un singur loc.
+
+FACTURARE COMPLETA
+• Facturi fiscale, proforma, avize de insotire, chitante
+• Facturi recurente cu generare automata
+• Calcul automat TVA cu suport pentru cote multiple
+• Trimitere facturi pe email direct din aplicatie
+
+POS — VANZARE DIRECTA
+• Ecran de vanzare cu grila de produse + cos
+• Categorii cu filtru rapid, scanare cod de bare
+• Discount per produs sau pe intreg bonul
+• Plati: numerar, card, tichete masa, mixt
+• Mod offline: vanzarile se sincronizeaza la revenirea conexiunii
+• Garantie SGR cu linie auto-generata
+• Rambursari integrale sau partiale
+
+SINCRONIZARE ANAF e-FACTURA
+• Import si export automat e-Factura (SPV)
+• Validare facturi conform standardelor ANAF
+• Monitorizare stari si mesaje e-Factura in timp real
+• Suport e-Transport pentru avize de insotire
+
+GESTIUNE CLIENTI SI FURNIZORI
+• Baza de date completa clienti si furnizori
+• Validare automata CUI prin ANAF
+• Istoric facturi per client
+
+COMPANII MULTIPLE
+• Gestioneaza mai multe firme dintr-un singur cont
+• Comutare rapida intre companii
+
+RAPOARTE SI STATISTICI
+• Dashboard cu indicatori financiari cheie
+• Rapoarte TVA detaliate
+• Export date financiare
+
+COLABORARE IN ECHIPA
+• Invita membri si atribuie roluri
+• Permisiuni granulare per companie
+
+SECURITATE AVANSATA
+• Autentificare biometrica (amprenta / Face Unlock)
+• Autentificare in doi pasi (MFA)
+• Suport Passkeys
+• Stocare securizata a datelor
+
+OPTIMIZAT PENTRU HUAWEI
+Aceasta versiune functioneaza complet fara Google Mobile Services. Notificarile push sunt momentan dezactivate pe AppGallery — folositi sectiunea Notificari din aplicatie pentru a vedea actualizarile importante.
+
+Storno.ro — Factureaza cum vrei tu.

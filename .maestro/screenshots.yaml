@@ -1,0 +1,89 @@
+appId: com.storno.app
+name: Capture App Store screenshots
+---
+# ──────────────────────────────────────────────
+# Prerequisites:
+#   1. App is running and user is logged in
+#   2. Language is already set to Romanian (run switch-to-romanian.yaml first if needed)
+#   3. There is sample data (invoices, clients, etc.) for realistic screenshots
+# ──────────────────────────────────────────────
+
+# 1. Dashboard
+- tapOn: "Acasa"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Acasa"
+    timeout: 5000
+- takeScreenshot: 01_dashboard
+
+# 2. Invoice list
+- tapOn: "Facturi"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Facturi"
+    timeout: 5000
+- takeScreenshot: 02_invoices
+
+# 3. Create new invoice (form)
+- tapOn: "Factura noua"
+- waitForAnimationToEnd
+- takeScreenshot: 03_new_invoice
+# Go back
+- back
+
+# 4. e-Factura
+- tapOn: "e-Factura"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "e-Factura"
+    timeout: 5000
+- takeScreenshot: 04_efactura
+
+# 5. Clients list (via Menu)
+- tapOn: "Meniu"
+- waitForAnimationToEnd
+- tapOn: "Clienti"
+- waitForAnimationToEnd
+- takeScreenshot: 05_clients
+- back
+
+# 6. VAT Report
+- scrollUntilVisible:
+    element: "Raport TVA"
+    direction: DOWN
+- tapOn: "Raport TVA"
+- waitForAnimationToEnd
+- takeScreenshot: 06_vat_report
+- back
+
+# 7. My Companies (company switcher)
+- scrollUntilVisible:
+    element: "Companiile mele"
+    direction: UP
+- tapOn: "Companiile mele"
+- waitForAnimationToEnd
+- takeScreenshot: 07_companies
+- back
+
+# 8. Team members
+- scrollUntilVisible:
+    element: "Membri echipa"
+    direction: DOWN
+- tapOn: "Membri echipa"
+- waitForAnimationToEnd
+- takeScreenshot: 08_team
+- back
+
+# 9. Settings (shows biometric/security option)
+- scrollUntilVisible:
+    element: "Setari"
+    direction: DOWN
+- tapOn: "Setari"
+- waitForAnimationToEnd
+- takeScreenshot: 09_settings
+- back
+
+# 10. Notifications
+- tapOn: "Notificari"
+- waitForAnimationToEnd
+- takeScreenshot: 10_notifications

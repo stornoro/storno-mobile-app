@@ -1,0 +1,14 @@
+appId: com.storno.app
+name: Switch language to Romanian
+---
+# Navigate to Menu tab
+- tapOn: "Menu"
+# Tap Settings
+- tapOn: "Settings"
+# Scroll down to language section and tap language picker
+- tapOn: "Romana"
+# Wait for the UI to re-render in Romanian
+- waitForAnimationToEnd
+# Go back to root
+- tapOn: "Setari"
+- back

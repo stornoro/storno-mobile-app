@@ -1,0 +1,6 @@
+• New: quiet hours — push notifications are muted between 22:00 and 08:00 in your timezone; toggle anytime
+• New: per-notification delivery status ("Delivered", "Push muted", error reason) so you know why your phone didn't buzz
+• New: pick a category right when editing a product, and create new categories from the same form
+• New: e-Factura — "Activate sync" button next to "Sync now"; "Connect ANAF" shortcut when the token is missing; paste-from-clipboard for the token input
+• Improved: time labels follow the app language (Romanian / English) instead of always Romanian
+• Fixed: missing translations in the activate-sync flow

@@ -1,0 +1,91 @@
+default_platform(:android)
+
+platform :android do
+  desc "Upload metadata (title, descriptions) to Google Play Console"
+  lane :upload_metadata do
+    supply(
+      track: "internal",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: false,
+    )
+  end
+
+  desc "Upload screenshots to Google Play Console"
+  lane :upload_screenshots do
+    supply(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: true,
+    )
+  end
+
+  desc "Upload everything (metadata + screenshots) to Google Play Console"
+  lane :upload_all do
+    supply(
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      version_code: ENV["VERSION_CODE"] ? ENV["VERSION_CODE"].to_i : nil,
+    )
+  end
+
+  desc "Upload AAB to Huawei AppGallery (env: HUAWEI_AGC_CLIENT_ID, HUAWEI_AGC_CLIENT_SECRET, HUAWEI_AGC_APP_ID; optional HUAWEI_AGC_SUBMIT_FOR_REVIEW=true)"
+  lane :upload_appgallery do |options|
+    aab_path = options[:aab_path] || ENV["APPGALLERY_AAB_PATH"] || "../build-output/storno-appgallery.aab"
+
+    %w[HUAWEI_AGC_CLIENT_ID HUAWEI_AGC_CLIENT_SECRET HUAWEI_AGC_APP_ID].each do |var|
+      UI.user_error!("Missing env var: #{var}") if ENV[var].to_s.empty?
+    end
+
+    UI.user_error!("AAB not found at #{aab_path}") unless File.exist?(aab_path)
+
+    huawei_appgallery_connect(
+      client_id:         ENV["HUAWEI_AGC_CLIENT_ID"],
+      client_secret:     ENV["HUAWEI_AGC_CLIENT_SECRET"],
+      app_id:            ENV["HUAWEI_AGC_APP_ID"],
+      pkg_path:          aab_path,
+      submit_for_review: ENV["HUAWEI_AGC_SUBMIT_FOR_REVIEW"] == "true",
+    )
+  end
+end
+
+platform :ios do
+  desc "Submit the build already uploaded to App Store Connect (by `eas submit`) for App Review and release it automatically once approved. Env: ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (.p8). Options: version (default: package.json), build (default: latest processed build of that version)"
+  lane :release do |options|
+    %w[ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_PATH].each do |var|
+      UI.user_error!("Missing env var: #{var}") if ENV[var].to_s.empty?
+    end
+    app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_filepath: ENV["ASC_KEY_PATH"],
+      in_house: false,
+    )
+    version = options[:version] || JSON.parse(File.read(File.expand_path("../package.json", __dir__)))["version"]
+    upload_to_app_store(
+      app_identifier: "com.storno.app",
+      app_version: version,
+      build_number: options[:build],
+      skip_binary_upload: true,
+      skip_screenshots: true,
+      skip_metadata: false,
+      metadata_path: "./fastlane/metadata/ios",
+      submit_for_review: true,
+      automatic_release: true,
+      phased_release: false,
+      precheck_include_in_app_purchases: false,
+      run_precheck_before_submit: false,
+      force: true,
+      submission_information: {
+        add_id_info_uses_idfa: false,
+        export_compliance_uses_encryption: false,
+      },
+    )
+  end
+end

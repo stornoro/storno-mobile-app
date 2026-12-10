@@ -1,0 +1,9 @@
+Prima versiune Storno.ro pentru Android!
+
+• Facturare completa: facturi, proforma, avize, chitante, facturi recurente
+• Sincronizare automata ANAF e-Factura (SPV)
+• Gestiune clienti, furnizori si produse
+• Companii multiple dintr-un singur cont
+• Rapoarte TVA si statistici financiare
+• Colaborare in echipa cu roluri si permisiuni
+• Securitate avansata: biometrie, MFA, passkeys

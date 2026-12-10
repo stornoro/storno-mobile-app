@@ -1,0 +1,1 @@
+Interfață nouă pe toate ecranele, cu liste grupate și bară de navigare flotantă. Modulele dezactivate pe web dispar și din aplicație. Remedieri de erori.

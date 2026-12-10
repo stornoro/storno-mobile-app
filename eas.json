@@ -1,0 +1,61 @@
+{
+  "cli": {
+    "version": ">= 15.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SERVER_HOST": "https://api.storno.test:8000"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_SERVER_HOST": "https://staging.storno.ro",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "985755140522-38pan6gdo6fegdadbic4jdf330rk5a06.apps.googleusercontent.com",
+        "EXPO_PUBLIC_SENTRY_DSN": "https://05663cafe096069091de5995918ae770@o4510937406242816.ingest.de.sentry.io/4510937609928784",
+        "EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE": "./google-services.json",
+        "EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE": "./GoogleService-Info.plist",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "985755140522-oarfkppkkft5aqc87m2rtlc470jdgrml.apps.googleusercontent.com"
+      }
+    },
+    "production": {
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_SERVER_HOST": "https://api.storno.ro",
+        "EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID": "985755140522-38pan6gdo6fegdadbic4jdf330rk5a06.apps.googleusercontent.com",
+        "EXPO_PUBLIC_SENTRY_DSN": "https://05663cafe096069091de5995918ae770@o4510937406242816.ingest.de.sentry.io/4510937609928784",
+        "EXPO_PUBLIC_ANDROID_GOOGLE_SERVICES_FILE": "./google-services.json",
+        "EXPO_PUBLIC_IOS_GOOGLE_SERVICES_FILE": "./GoogleService-Info.plist",
+        "EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID": "985755140522-oarfkppkkft5aqc87m2rtlc470jdgrml.apps.googleusercontent.com"
+      }
+    },
+    "production-appgallery": {
+      "extends": "production",
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "env": {
+        "EXPO_PUBLIC_SERVER_HOST": "https://api.storno.ro",
+        "EXPO_PUBLIC_SENTRY_DSN": "https://05663cafe096069091de5995918ae770@o4510937406242816.ingest.de.sentry.io/4510937609928784",
+        "EXPO_PUBLIC_NO_GMS": "true"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "ios": {
+        "ascAppId": "6761785908",
+        "appleTeamId": "429VCDJR8P"
+      },
+      "android": {
+        "serviceAccountKeyPath": "fastlane/google-play-key.json",
+        "track": "production",
+        "releaseStatus": "completed"
+      }
+    }
+  }
+}

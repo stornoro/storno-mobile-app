@@ -1,0 +1,3 @@
+• Fixed: Face ID prompt no longer loops repeatedly after a successful unlock
+• Fixed: dark mode — invoice totals are now legible on the dashboard and recent-invoices list
+• Improved: smoother tab switching, no more brief loading spinner when re-opening tabs

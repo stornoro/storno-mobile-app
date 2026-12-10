@@ -1,0 +1,61 @@
+Storno.ro este platforma completa de facturare si gestiune pentru afacerea ta.
+
+Emite facturi, avize de insotire, chitante, facturi proforma si facturi recurente — totul de pe telefonul sau tableta ta. Sincronizeaza automat cu sistemul ANAF e-Factura (SPV) si gestioneaza clienti, furnizori si produse intr-un singur loc. Vinde direct din aplicatie cu modulul POS, optimizat pentru tableta.
+
+<b>FACTURARE COMPLETA</b>
+• Facturi fiscale, proforma, avize de insotire, chitante
+• Facturi recurente cu generare automata
+• Calcul automat TVA cu suport pentru cote multiple
+• Trimitere facturi pe email direct din aplicatie
+
+<b>POS — VANZARE DIRECTA</b>
+• Ecran de vanzare cu grila de produse + cos
+• Layout adaptiv: telefon (sertar) si tableta (panou permanent)
+• Categorii cu filtru rapid si culori per categorie
+• Discount per produs sau pe intreg bonul, editare pret pe linie
+• Plati: numerar, card, tichete masa, mixt; calcul rest si rotunjire la 5 RON
+• Scanare cod de bare cu camera
+• Date fiscale client B2B cu cautare automata ANAF
+• Mod offline: vanzarile se sincronizeaza la revenirea conexiunii
+• Garantie SGR cu linie auto-generata
+
+<b>RAMBURSARI</b>
+• Rambursare integrala sau partiala (alegi liniile si cantitatile)
+• Mai multe rambursari partiale pe acelasi bon
+• Anularea unei rambursari elibereaza din nou cantitatile
+
+<b>SINCRONIZARE ANAF e-FACTURA</b>
+• Import si export automat e-Factura (SPV)
+• Validare facturi conform standardelor ANAF
+• Monitorizare stari si mesaje e-Factura in timp real
+• Suport e-Transport pentru avize de insotire
+
+<b>GESTIUNE CLIENTI SI FURNIZORI</b>
+• Baza de date completa clienti si furnizori
+• Validare automata CUI prin ANAF
+• Istoric facturi per client
+
+<b>CASA DE MARCAT</b>
+• Sold curent cu intrari si iesiri din numerar
+• Registru zilnic + miscari manuale (depuneri, ridicari)
+
+<b>COMPANII MULTIPLE</b>
+• Gestioneaza mai multe firme dintr-un singur cont
+• Comutare rapida intre companii
+
+<b>RAPOARTE SI STATISTICI</b>
+• Dashboard cu indicatori financiari cheie
+• Rapoarte TVA detaliate
+• Export date financiare
+
+<b>COLABORARE IN ECHIPA</b>
+• Invita membri si atribuie roluri
+• Permisiuni granulare per companie
+
+<b>SECURITATE AVANSATA</b>
+• Autentificare biometrica (amprenta / Face Unlock)
+• Autentificare in doi pasi (MFA)
+• Suport Passkeys
+• Stocare securizata a datelor
+
+Storno.ro — Factureaza cum vrei tu.

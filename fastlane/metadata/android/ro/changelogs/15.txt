@@ -1,0 +1,3 @@
+• Reparat: autentificarea Face ID nu mai apare in bucla dupa o deblocare reusita
+• Reparat: in modul intunecat, totalurile facturilor sunt acum lizibile pe dashboard si in lista de facturi recente
+• Imbunatatit: comutarea intre tab-uri este mai fluida, fara afisare temporara a indicatorului de incarcare

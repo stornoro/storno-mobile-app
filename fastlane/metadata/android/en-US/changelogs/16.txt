@@ -1,0 +1,6 @@
+• New: POS module — direct sales with product grid, cart, cash/card/ticket/mixed payments
+• New: barcode camera scanning, tuned for tablet split-view
+• New: full or partial refunds with line + quantity selection
+• New: Romanian SGR deposit support with auto-generated line
+• New: product categories with quick filter above the POS grid
+• New: offline mode — sales auto-sync when connectivity returns

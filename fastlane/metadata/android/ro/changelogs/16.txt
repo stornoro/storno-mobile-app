@@ -1,0 +1,6 @@
+• Nou: modul POS — vanzare directa cu grila de produse, cos, plati cash/card/tichete/mixt
+• Nou: scanare cod de bare cu camera, optimizat pentru tableta in mod ecran impartit
+• Nou: rambursari integrale sau partiale, cu selectie pe linie si cantitate
+• Nou: garantie SGR (Sistem Garantie-Returnare) cu linie auto-generata
+• Nou: categorii de produse cu filtru rapid pe ecranul de vanzare
+• Nou: mod offline — vanzarile se sincronizeaza automat la revenirea conexiunii

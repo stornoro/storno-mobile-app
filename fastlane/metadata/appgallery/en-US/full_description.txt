@@ -1,0 +1,53 @@
+Storno.ro is a complete invoicing and business management platform.
+
+Create invoices, delivery notes, receipts, proforma invoices and recurring invoices — all from your phone or tablet. Automatically sync with the Romanian ANAF e-Factura (SPV) system and manage clients, suppliers and products in one place.
+
+COMPLETE INVOICING
+• Fiscal invoices, proforma, delivery notes, receipts
+• Recurring invoices with automatic generation
+• Automatic VAT calculation with multiple rate support
+• Send invoices via email directly from the app
+
+POS — POINT OF SALE
+• Sales screen with product grid and cart
+• Categories with quick filter, barcode camera scanning
+• Per-line and whole-cart discounts
+• Payments: cash, card, meal tickets, mixed
+• Offline mode: sales auto-sync on reconnect
+• Romanian SGR deposit with auto-generated line
+• Full and partial refunds
+
+ANAF e-FACTURA SYNC
+• Automatic e-Factura (SPV) import and export
+• Invoice validation per ANAF standards
+• Real-time e-Factura status and message monitoring
+• e-Transport support for delivery notes
+
+CLIENT & SUPPLIER MANAGEMENT
+• Complete client and supplier database
+• Automatic tax ID validation via ANAF
+• Per-client invoice history
+
+MULTIPLE COMPANIES
+• Manage multiple businesses from a single account
+• Quick switching between companies
+
+REPORTS & STATISTICS
+• Dashboard with key financial indicators
+• Detailed VAT reports
+• Financial data export
+
+TEAM COLLABORATION
+• Invite members and assign roles
+• Granular per-company permissions
+
+ADVANCED SECURITY
+• Biometric authentication (fingerprint / Face Unlock)
+• Two-factor authentication (MFA)
+• Passkey support
+• Secure data storage
+
+OPTIMIZED FOR HUAWEI
+This build runs entirely without Google Mobile Services. Push notifications are currently disabled on AppGallery — please use the in-app Notifications section to see important updates.
+
+Storno.ro — Invoice the way you want.

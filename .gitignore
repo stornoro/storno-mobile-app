@@ -1,0 +1,30 @@
+node_modules/
+.expo/
+/ios/
+/android/
+dist/
+build-output/
+.DS_Store
+.env
+.claude/
+CLAUDE.md
+*.jks
+*.keystore
+*.aab
+*.apk
+google-services.json
+GoogleService-Info.plist
+vendor/
+.bundle/
+
+# App Store Connect API keys
+fastlane/*.p8
+*.p8
+
+# Google Play service account key
+fastlane/google-play-key.json
+*-key.json
+
+# Local tooling
+skills-lock.json
+fastlane/report.xml

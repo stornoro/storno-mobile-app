@@ -1,0 +1,9 @@
+First release of Storno.ro for Android!
+
+• Complete invoicing: invoices, proforma, delivery notes, receipts, recurring invoices
+• Automatic ANAF e-Factura (SPV) sync
+• Client, supplier and product management
+• Multiple companies from a single account
+• VAT reports and financial statistics
+• Team collaboration with roles and permissions
+• Advanced security: biometrics, MFA, passkeys

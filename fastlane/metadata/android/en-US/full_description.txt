@@ -1,0 +1,61 @@
+Storno.ro is a complete invoicing and business management platform.
+
+Create invoices, delivery notes, receipts, proforma invoices and recurring invoices — all from your phone or tablet. Automatically sync with the Romanian ANAF e-Factura (SPV) system and manage clients, suppliers and products in one place. Sell on the spot from the app with the built-in POS, tuned for tablets.
+
+<b>COMPLETE INVOICING</b>
+• Fiscal invoices, proforma, delivery notes, receipts
+• Recurring invoices with automatic generation
+• Automatic VAT calculation with multiple rate support
+• Send invoices via email directly from the app
+
+<b>POS — POINT OF SALE</b>
+• Sales screen with product grid and cart
+• Adaptive layout: phone (drawer) and tablet (always-visible panel)
+• Categories with quick filter and per-category color
+• Per-line and whole-cart discounts, edit price on the fly
+• Payments: cash, card, meal tickets, mixed; change calculation
+• Barcode scanning (camera)
+• B2B fiscal data with automatic ANAF lookup
+• Offline mode: sales auto-sync on reconnect
+• Romanian SGR deposit with auto-generated line
+
+<b>REFUNDS</b>
+• Full or partial refund (pick lines and quantities)
+• Multiple partial refunds on the same receipt
+• Cancelling a refund releases the quantities back
+
+<b>ANAF e-FACTURA SYNC</b>
+• Automatic e-Factura (SPV) import and export
+• Invoice validation per ANAF standards
+• Real-time e-Factura status and message monitoring
+• e-Transport support for delivery notes
+
+<b>CLIENT & SUPPLIER MANAGEMENT</b>
+• Complete client and supplier database
+• Automatic tax ID validation via ANAF
+• Per-client invoice history
+
+<b>CASH REGISTER</b>
+• Live till balance with cash in/out
+• Daily ledger + manual movements (deposits, withdrawals)
+
+<b>MULTIPLE COMPANIES</b>
+• Manage multiple businesses from a single account
+• Quick switching between companies
+
+<b>REPORTS & STATISTICS</b>
+• Dashboard with key financial indicators
+• Detailed VAT reports
+• Financial data export
+
+<b>TEAM COLLABORATION</b>
+• Invite members and assign roles
+• Granular per-company permissions
+
+<b>ADVANCED SECURITY</b>
+• Biometric authentication (fingerprint / Face Unlock)
+• Two-factor authentication (MFA)
+• Passkey support
+• Secure data storage
+
+Storno.ro — Invoice the way you want.

@@ -1,0 +1,1 @@
+Facturare + POS cu sincronizare ANAF e-Factura, scaner cod de bare, mod offline

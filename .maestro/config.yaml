@@ -1,0 +1,3 @@
+# Maestro config for Storno screenshots
+# The app must be running and logged-in before executing flows.
+appId: com.storno.app

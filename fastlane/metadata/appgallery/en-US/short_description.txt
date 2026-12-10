@@ -1,0 +1,1 @@
+Invoicing + POS with ANAF e-Factura sync, barcode scanning and offline mode
