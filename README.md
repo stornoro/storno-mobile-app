@@ -20,6 +20,18 @@ Mobile app for the [Storno.ro](https://storno.ro) e-invoicing platform. Built wi
 - **Supported iOS versions**: 15.5+
 - **Supported Android versions**: 9.0+ (API 28)
 
+## Screenshots
+
+<p align="center">
+  <img src=".github/screenshots/invoices.jpg" alt="Invoice list grouped by month" width="19%">
+  <img src=".github/screenshots/invoice-detail.jpg" alt="Invoice with totals, lines and actions" width="19%">
+  <img src=".github/screenshots/pos.jpg" alt="Point of sale product grid" width="19%">
+  <img src=".github/screenshots/recurring-invoice.jpg" alt="Recurring invoice schedule" width="19%">
+  <img src=".github/screenshots/sales-report.jpg" alt="Sales report by month" width="19%">
+</p>
+
+The screens show demo data from the development fixtures.
+
 ## Features
 
 - Create invoices, proforma invoices, delivery notes, and receipts; cash register / POS with fiscal receipts
