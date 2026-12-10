@@ -1,4 +1,5 @@
 import type { TextColor } from '../components/ui/ThemedText';
+import i18n from '../i18n';
 import { DocumentStatus, ProformaStatus, DeliveryNoteStatus, ReceiptStatus } from '../types/enums';
 
 /** Tone of the coloured status text under a list amount, one map per document type. */
@@ -103,7 +104,7 @@ export function monthGroup(dateStr: string | null | undefined): DateGroup {
   if (isNaN(d.getTime())) return { key: 'none', label: null };
   return {
     key: `${d.getFullYear()}-${d.getMonth()}`,
-    label: d.toLocaleDateString('ro-RO', { month: 'long', year: 'numeric' }),
+    label: d.toLocaleDateString(i18n.language?.startsWith('ro') ? 'ro-RO' : 'en-GB', { month: 'long', year: 'numeric' }),
   };
 }
 
