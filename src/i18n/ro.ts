@@ -2421,6 +2421,9 @@ export default {
       'fiscal.deadline': 'Termen fiscal apropiat (D300, D394, D112...)',
       'declaration.draft_ready': 'Declarație pregătită automat din facturi (D398 OSS, după fiecare trimestru)',
       'declaration.payment_due': 'Plata unei declarații depuse (cu o zi înainte și în ziua scadenței)',
+      'declaration.accepted': 'Declarație acceptată de ANAF',
+      'declaration.rejected': 'Declarație respinsă de ANAF',
+      'declaration.retry_exhausted': 'Declarație nedepusă după toate reîncercările automate (erori de server ANAF)',
       'expiry.due': 'Document sau contract care expiră (RCA, ITP, rovinietă, certificat...)',
       'backup_ready': 'Backup disponibil',
       'restore_completed': 'Restaurare finalizată',
@@ -2752,6 +2755,7 @@ export default {
     statuses: {
       draft: 'Ciornă',
       validated: 'Validată',
+      queued: 'În așteptare (agent)',
       submitted: 'Trimisă',
       processing: 'În procesare',
       accepted: 'Acceptată',

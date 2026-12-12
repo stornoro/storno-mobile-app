@@ -2393,6 +2393,9 @@ export default {
       'fiscal.deadline': 'Upcoming fiscal deadline (D300, D394, D112...)',
       'declaration.draft_ready': 'Return prepared automatically from invoices (D398 OSS, after each quarter)',
       'declaration.payment_due': 'Payment of a filed return (the day before and on the due date)',
+      'declaration.accepted': 'Return accepted by ANAF',
+      'declaration.rejected': 'Return rejected by ANAF',
+      'declaration.retry_exhausted': 'Return not filed after every automatic retry (ANAF server errors)',
       'expiry.due': 'Document or contract about to expire (RCA, ITP, road vignette, certificate...)',
       'backup_ready': 'Backup ready',
       'restore_completed': 'Restore completed',
@@ -2721,6 +2724,7 @@ export default {
     statuses: {
       draft: 'Draft',
       validated: 'Validated',
+      queued: 'Waiting for the agent',
       submitted: 'Submitted',
       processing: 'Processing',
       accepted: 'Accepted',

@@ -17,6 +17,7 @@ export function declarationTone(status: string): StatusTone {
     case 'accepted': return 'success';
     case 'rejected':
     case 'error': return 'error';
+    case 'queued':
     case 'submitted':
     case 'processing': return 'warning';
     case 'validated': return 'info';

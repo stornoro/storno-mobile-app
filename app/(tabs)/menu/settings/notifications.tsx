@@ -42,7 +42,7 @@ const CATEGORIES = [
   },
   {
     key: 'declarations',
-    events: ['fiscal.deadline', 'declaration.draft_ready', 'declaration.payment_due', 'spv.unpaid_balance'],
+    events: ['fiscal.deadline', 'declaration.draft_ready', 'declaration.payment_due', 'declaration.accepted', 'declaration.rejected', 'declaration.retry_exhausted', 'spv.unpaid_balance'],
   },
   {
     key: 'fleet',

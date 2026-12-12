@@ -19,7 +19,7 @@ import { spacing, borderRadius } from '../../../../src/theme';
 import { useTheme } from '../../../../src/hooks/useTheme';
 import type { TaxDeclaration } from '../../../../src/types';
 
-const STATUSES = ['draft', 'validated', 'submitted', 'processing', 'accepted', 'rejected', 'error'] as const;
+const STATUSES = ['draft', 'validated', 'queued', 'submitted', 'processing', 'accepted', 'rejected', 'error'] as const;
 type StatusFilter = (typeof STATUSES)[number] | 'all';
 
 /** "Martie 2026", "T1 2026" or "anul 2025", from the declaration's period type. */

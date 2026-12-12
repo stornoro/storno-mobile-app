@@ -79,6 +79,9 @@ function getNotificationIconMap(colors: ThemeColors): Record<string, { name: key
     'fiscal.deadline': { name: 'calendar-number-outline', color: colors.warning },
     'declaration.draft_ready': { name: 'document-text-outline', color: colors.primary },
     'declaration.payment_due': { name: 'cash-outline', color: colors.warning },
+    'declaration.accepted': { name: 'checkmark-circle-outline', color: colors.success },
+    'declaration.rejected': { name: 'close-circle-outline', color: colors.error },
+    'declaration.retry_exhausted': { name: 'cloud-offline-outline', color: colors.error },
     'spv.unpaid_balance': { name: 'warning-outline', color: colors.error },
     'expiry.due': { name: 'car-outline', color: colors.warning },
     'sync.completed': { name: 'sync-outline', color: colors.success },
@@ -110,7 +113,7 @@ function getNotificationRoute(item: Notification): string | null {
   }
   if (item.type === 'efactura.new_documents') return '/efactura';
   if (item.type === 'fiscal.deadline') return '/menu/fiscal-calendar';
-  if (item.type === 'declaration.draft_ready' || item.type === 'declaration.payment_due') {
+  if (item.type.startsWith('declaration.')) {
     const declarationId = data?.declarationId as string | undefined;
     return declarationId ? `/menu/declarations/${declarationId}` : '/menu/declarations';
   }
