@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { supplierApi } from '../../../../src/api/suppliers';
 import { RelatedCard } from '../../../../src/components/shared/RelatedCard';
 import { PAGINATION } from '../../../../src/utils/constants';
+import { SupplierInsightsSection, supplierInsightsKey } from '../../../../src/components/insights/SupplierInsightsSection';
 import { SupplierFormModal } from '../../../../src/components/suppliers/SupplierFormModal';
 import { ActionButton } from '../../../../src/components/ui/ActionButton';
 import { ErrorScreen } from '../../../../src/components/ui/ErrorScreen';
@@ -120,6 +121,7 @@ export default function SupplierDetailScreen() {
   function onRefresh() {
     refetchSupplier();
     refetchInvoices();
+    queryClient.invalidateQueries({ queryKey: supplierInsightsKey(uuid!) });
   }
 
   const canEdit = can(P.CLIENT_EDIT);
@@ -164,6 +166,10 @@ export default function SupplierDetailScreen() {
         </Section>
       ) : null}
 
+      <View style={{ marginTop: spacing.mdl }}>
+        <SupplierInsightsSection supplierId={uuid!} />
+      </View>
+
       <RelatedCard type="supplier" id={uuid!} exclude={['invoices', 'suppliers']} />
 
       {canDelete && (
@@ -202,7 +208,7 @@ export default function SupplierDetailScreen() {
         data={invoices}
         renderItem={renderInvoice}
         keyExtractor={(item) => item.id}
-        ListHeaderComponent={ListHeader}
+        ListHeaderComponent={ListHeader()}
         ListFooterComponent={
           isFetchingNextPage ? (
             <View style={{ padding: spacing.md, alignItems: 'center' }}>

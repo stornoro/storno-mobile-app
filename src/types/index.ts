@@ -1986,3 +1986,144 @@ export interface BalanceProfitTaxTip {
   level: 'action' | 'warning' | 'info';
   params: Record<string, string | number>;
 }
+
+// Insight summaries for the client and supplier screens. Money fields are decimal strings,
+// percent fields are numbers, and a null percent means there is no base to compare against.
+
+export interface InsightsTopItem {
+  hash: string;
+  name: string;
+  unit: string | null;
+  net: string;
+  share: number | null;
+  invoiceCount: number;
+  quantity: number;
+  grouped: boolean;
+  samples: string[];
+}
+
+export interface InsightsMonthPoint {
+  month: string;
+  net: string;
+  invoiceCount: number;
+}
+
+export interface PaymentPoint {
+  invoiceId: string;
+  number: string;
+  issueDate: string;
+  dueDate: string;
+  paidOn: string;
+  daysLate: number;
+}
+
+export interface ClientInsights {
+  asOf: string;
+  currency: string;
+  period: { from: string; to: string };
+  updatedAt: string | null;
+  payment: {
+    avgDaysLate: number | null;
+    paidCount: number;
+    previousAvgDaysLate: number | null;
+    previousPaidCount: number;
+    minimum: number;
+    points: PaymentPoint[];
+  };
+  sales: {
+    net: string;
+    invoiceCount: number;
+    companyNet: string;
+    share: number | null;
+    lastInvoiceDate: string | null;
+    daysSinceLastInvoice: number | null;
+  };
+  monthly: InsightsMonthPoint[];
+  topItems: InsightsTopItem[];
+}
+
+export interface PriceWatch {
+  hash: string;
+  name: string;
+  currency: string;
+  unitPrice: string;
+  previousPrice: string;
+  month: string;
+  previousMonth: string;
+  changePercent: number;
+  quantity: number;
+  impact: string;
+  history: { month: string; unitPrice: string; quantity: number }[];
+}
+
+export interface BilledPeriods {
+  hash: string;
+  name: string;
+  months: {
+    month: string;
+    invoices: number;
+    status: 'ok' | 'missing' | 'repeated';
+    periods: { from: string; to: string; invoices: number }[];
+  }[];
+  missing: string[];
+  repeated: string[];
+}
+
+export interface PayableNext {
+  invoiceId: string;
+  number: string;
+  dueDate: string | null;
+  balance: string;
+  currency: string;
+  overdue: boolean;
+}
+
+export interface PriceTrendItem {
+  hash: string;
+  name: string;
+  unit: string | null;
+  currency: string;
+  firstMonth: string;
+  firstPrice: string;
+  lastMonth: string;
+  lastPrice: string;
+  changePercent: number;
+  lastChangePercent: number | null;
+  direction: 'up' | 'down' | 'stable';
+  history: { month: string; unitPrice: string }[];
+}
+
+export interface PriceTrends {
+  items: PriceTrendItem[];
+  up: number;
+  down: number;
+  stable: number;
+  avgChangePercent: number | null;
+}
+
+export interface SupplierInsights {
+  asOf: string;
+  currency: string;
+  period: { from: string; to: string };
+  updatedAt: string | null;
+  purchases: {
+    net: string;
+    invoiceCount: number;
+    companyNet: string;
+    share: number | null;
+    currentMonthNet: string;
+    previousMonthNet: string;
+    monthChangePercent: number | null;
+  };
+  payable: {
+    openCount: number;
+    totals: { currency: string; total: string; overdue: string }[];
+    next: PayableNext[];
+  };
+  monthly: InsightsMonthPoint[];
+  topItems: InsightsTopItem[];
+  priceWatch: PriceWatch | null;
+  /** Added after the first release of the endpoint, so it can be absent. */
+  prices?: PriceTrends | null;
+  periods: BilledPeriods | null;
+}

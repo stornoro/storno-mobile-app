@@ -6,6 +6,7 @@ import { useQuery, useInfiniteQuery, useQueryClient } from '@tanstack/react-quer
 import { useTranslation } from 'react-i18next';
 import { clientApi } from '../../../../src/api/clients';
 import { PAGINATION } from '../../../../src/utils/constants';
+import { ClientInsightsSection, clientInsightsKey } from '../../../../src/components/insights/ClientInsightsSection';
 import { ClientFormModal } from '../../../../src/components/clients/ClientFormModal';
 import { ClientStatementCard } from '../../../../src/components/clients/ClientStatementCard';
 import { RelatedCard } from '../../../../src/components/shared/RelatedCard';
@@ -184,6 +185,7 @@ export default function ClientDetailScreen() {
     refetchClient();
     refetchInvoices();
     queryClient.invalidateQueries({ queryKey: ['client-statement', uuid] });
+    queryClient.invalidateQueries({ queryKey: clientInsightsKey(uuid!) });
   }
 
   // Get the active document list
@@ -263,6 +265,10 @@ export default function ClientDetailScreen() {
       {/* Unpaid invoices, aging, statement by e-mail */}
       <ClientStatementCard clientId={uuid!} clientEmail={client.email} />
 
+      <View style={{ marginTop: spacing.mdl }}>
+        <ClientInsightsSection clientId={uuid!} />
+      </View>
+
       <RelatedCard type="client" id={uuid!} exclude={['invoices', 'clients']} />
 
       {(canEdit || canDelete) && (
@@ -321,7 +327,7 @@ export default function ClientDetailScreen() {
         data={activeDocuments}
         renderItem={renderDocument}
         keyExtractor={(item) => `${activeTab}-${item.id}`}
-        ListHeaderComponent={ListHeader}
+        ListHeaderComponent={ListHeader()}
         ListEmptyComponent={
           <View style={styles.emptyDocs}>
             <Icon name="document-outline" size={iconSizes.lg + 8} color={colors.textTertiary} />
