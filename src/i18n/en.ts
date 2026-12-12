@@ -1124,7 +1124,7 @@ export default {
       above: '{{amount}} above {{month}}.',
       below: '{{amount}} below {{month}}.',
       streak: 'Purchases have risen {{count}} months in a row.',
-      streakDetail: '{{amounts}}, starting {{month}}.',
+      streakDetail: 'From {{first}} in {{month}} to {{last}} now.',
       selected: '{{month}}: {{amount}}',
     },
     payment: {
@@ -1265,6 +1265,8 @@ export default {
       sendConfirmTitle: 'Send the statement by email',
       sendConfirmMessage: 'The client receives at {{email}} the list of unpaid invoices, the total due and the statement as PDF.',
       noEmail: 'The client has no email address. Add one in the client record.',
+      addEmail: 'Add an email address',
+      noEmailShort: 'The client has no email address yet.',
       noBalance: 'The client has no outstanding balance.',
       sent: 'Statement sent to {{email}}',
       sendError: 'Could not send the statement.',
@@ -2564,6 +2566,10 @@ export default {
   },
   biometric: {
     unlockApp: 'Unlock Storno.ro',
+    unlock: 'Unlock',
+    lockedTitle: 'The app is locked',
+    lockedHint: 'Confirm with Face ID or Touch ID to continue.',
+    failedHint: 'Confirmation failed. Try again or sign out.',
   },
   units: {
     buc: 'pcs',

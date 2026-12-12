@@ -1,3 +1,4 @@
+import { installPluralRules } from './pluralRules';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import ro from './ro';
@@ -9,6 +10,9 @@ export const SUPPORTED_LANGUAGES = [
 ] as const;
 
 export type LanguageCode = (typeof SUPPORTED_LANGUAGES)[number]['code'];
+
+// Before init: i18next reads Intl.PluralRules to pick _one / _few / _other.
+installPluralRules();
 
 i18n.use(initReactI18next).init({
   resources: {

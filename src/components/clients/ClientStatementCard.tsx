@@ -24,13 +24,15 @@ const BANDS: AgingBand[] = ['current', 'days1_30', 'days31_60', 'days61_90', 'da
 interface Props {
   clientId: string;
   clientEmail: string | null;
+  /** Opens the client form; with it, a missing address gets a row that leads straight there. */
+  onAddEmail?: () => void;
 }
 
 /**
  * Situatie facturi: the client's unpaid invoices with aging bands, and a button that e-mails the
  * statement (PDF attached) to the client's address. Filing-grade numbers come from the server.
  */
-export function ClientStatementCard({ clientId, clientEmail }: Props) {
+export function ClientStatementCard({ clientId, clientEmail, onAddEmail }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const { colors } = useTheme();
@@ -110,7 +112,7 @@ export function ClientStatementCard({ clientId, clientEmail }: Props) {
     <>
       <Section
         title={t('clients.statement.title')}
-        footer={noEmail ? t('clients.statement.noEmail') : undefined}
+        footer={noEmail && !onAddEmail ? t('clients.statement.noEmail') : undefined}
       >
         <KeyValueRow
           label={t('clients.statement.asOf')}
@@ -132,6 +134,15 @@ export function ClientStatementCard({ clientId, clientEmail }: Props) {
           />
         ) : null}
         {sendRow}
+        {noEmail && onAddEmail ? (
+          <ListRow
+            title={t('clients.statement.addEmail')}
+            subtitle={t('clients.statement.noEmailShort')}
+            leading={<Icon name="person-add-outline" size={20} color={colors.primaryText} />}
+            chevron
+            onPress={onAddEmail}
+          />
+        ) : null}
       </Section>
 
       <Section title={t('clients.statement.aging')}>

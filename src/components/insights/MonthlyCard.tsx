@@ -31,8 +31,10 @@ export function MonthlyCard({
     takeaway = t('insights.monthly.selected', { month: monthLong(monthly[selected]!.month), amount: money(monthly[selected]!.net, currency) });
   } else if (kind === 'purchases' && streak >= 2) {
     takeaway = t('insights.monthly.streak', { count: streak });
+    // first and last of the run only: twelve amounts in a row do not read on a phone
     detail = t('insights.monthly.streakDetail', {
-      amounts: monthly.slice(-streak - 1).map((m) => money(m.net, currency)).join(' → '),
+      first: money(monthly[values.length - 1 - streak]!.net, currency),
+      last: money(monthly[values.length - 1]!.net, currency),
       month: monthLong(monthly[values.length - 1 - streak]!.month),
     });
   } else if (best >= 0) {

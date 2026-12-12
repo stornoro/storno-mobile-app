@@ -1,14 +1,13 @@
-import React, { useEffect, useRef, useCallback } from 'react';
-import { AppState, AppStateStatus } from 'react-native';
+import React, { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
-import * as LocalAuthentication from 'expo-local-authentication';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 import { initSentry, Sentry } from '../src/utils/sentry';
 import { useTranslation } from 'react-i18next';
+import { BiometricGate } from '../src/components/BiometricGate';
 import { ErrorBoundary } from '../src/components/ErrorBoundary';
 import { useAuthStore } from '../src/stores/authStore';
 import { useCompanyStore } from '../src/stores/companyStore';
@@ -91,51 +90,6 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
   return <>{children}</>;
 }
 
-function BiometricLock() {
-  const { t } = useTranslation();
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  const biometricEnabled = useSettingsStore((s) => s.biometricEnabled);
-  const appState = useRef(AppState.currentState);
-  const isLocked = useRef(false);
-
-  const promptBiometric = useCallback(async () => {
-    if (!isAuthenticated || !biometricEnabled || isLocked.current) return;
-
-    const compatible = await LocalAuthentication.hasHardwareAsync();
-    const enrolled = await LocalAuthentication.isEnrolledAsync();
-    if (!compatible || !enrolled) return;
-
-    isLocked.current = true;
-    const result = await LocalAuthentication.authenticateAsync({
-      promptMessage: t('biometric.unlockApp'),
-      cancelLabel: t('common.cancel'),
-      disableDeviceFallback: false,
-    });
-
-    isLocked.current = false;
-
-    if (!result.success) {
-      // User cancelled — we don't force logout, they can retry next time
-    }
-  }, [isAuthenticated, biometricEnabled]);
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', (nextState: AppStateStatus) => {
-      // Only prompt on real background→active. Face ID's own UI causes
-      // active→inactive→active; if we treated 'inactive' as backgrounded we'd
-      // re-trigger the prompt and loop forever after the first auth.
-      if (appState.current === 'background' && nextState === 'active') {
-        promptBiometric();
-      }
-      appState.current = nextState;
-    });
-
-    return () => subscription.remove();
-  }, [promptBiometric]);
-
-  return null;
-}
-
 function RootLayout() {
   const { isDark } = useTheme();
 
@@ -148,7 +102,6 @@ function RootLayout() {
           <ErrorBoundary>
             <QueryClientProvider client={queryClient}>
               <AuthGuard>
-                <BiometricLock />
                 <StatusBar style={isDark ? 'light' : 'dark'} />
                 <Stack screenOptions={{ headerShown: false }}>
                   <Stack.Screen name="(auth)" />
@@ -160,6 +113,8 @@ function RootLayout() {
                 <ActionSheetRoot />
                 <VersionUpdateSheet />
                 <OfflineBanner />
+                {/* last, so it covers everything above while locked */}
+                <BiometricGate />
               </AuthGuard>
             </QueryClientProvider>
           </ErrorBoundary>

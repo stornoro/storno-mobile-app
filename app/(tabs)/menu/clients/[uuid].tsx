@@ -263,7 +263,7 @@ export default function ClientDetailScreen() {
       )}
 
       {/* Unpaid invoices, aging, statement by e-mail */}
-      <ClientStatementCard clientId={uuid!} clientEmail={client.email} />
+      <ClientStatementCard clientId={uuid!} clientEmail={client.email} onAddEmail={canEdit ? () => setEditModalVisible(true) : undefined} />
 
       <View style={{ marginTop: spacing.mdl }}>
         <ClientInsightsSection clientId={uuid!} />
