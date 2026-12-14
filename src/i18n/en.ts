@@ -2040,6 +2040,7 @@ export default {
     biometricUnavailable: 'Biometric authentication',
     biometricUnavailableDesc: 'Unavailable on this device',
     changePassword: 'Change password',
+    signInLocked: 'Sign-in settings for this account are managed by the administrator.',
     notificationPreferences: 'Notification preferences',
     configure: 'Configure',
     termsAndConditions: 'Terms & conditions',

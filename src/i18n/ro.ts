@@ -2064,6 +2064,7 @@ export default {
     biometricUnavailable: 'Autentificare biometrică',
     biometricUnavailableDesc: 'Indisponibilă pe acest dispozitiv',
     changePassword: 'Schimbă parola',
+    signInLocked: 'Setările de autentificare ale acestui cont sunt gestionate de administrator.',
     notificationPreferences: 'Preferințe notificări',
     configure: 'Configurează',
     termsAndConditions: 'Termeni și condiții',

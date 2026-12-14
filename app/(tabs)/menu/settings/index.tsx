@@ -53,6 +53,7 @@ export default function SettingsScreen() {
   const [passkeyCount, setPasskeyCount] = useState<number | null>(null);
   const mfaEnabled = useAuthStore((s) => s.user?.mfaEnabled);
   const hasPassword = useAuthStore((s) => s.user?.hasPassword !== false);
+  const passwordLocked = useAuthStore((s) => s.user?.passwordLocked === true);
   const stepUp = useStepUpMfa();
 
   const currentServer = serverHost ?? DEFAULT_SERVER_HOST;
@@ -308,32 +309,45 @@ export default function SettingsScreen() {
             style={{ opacity: 0.7 }}
           />
         )}
-        <ListRow
-          leading={icon('finger-print-outline')}
-          title={t('passkeys.title')}
-          subtitle={
-            passkeyCount !== null
-              ? passkeyCount > 0
-                ? `${passkeyCount} ${t('passkeys.registered')}`
-                : t('passkeys.noPasskeys')
-              : undefined
-          }
-          chevron
-          onPress={() => router.push('/(tabs)/menu/settings/passkeys')}
-        />
-        <ListRow
-          leading={icon('shield-checkmark-outline')}
-          title={t('mfa.title')}
-          value={mfaEnabled ? t('mfa.enabled') : t('mfa.disabled')}
-          chevron
-          onPress={() => router.push('/(tabs)/menu/settings/mfa')}
-        />
-        <ListRow
-          leading={icon('key-outline')}
-          title={t('settings.changePassword')}
-          chevron
-          onPress={link('https://storno.ro/reset-password')}
-        />
+        {passwordLocked && (
+          <ListRow
+            leading={<Icon name="lock-closed-outline" size={20} color={colors.textTertiary} />}
+            title={t('settings.signInLocked')}
+            style={{ opacity: 0.7 }}
+          />
+        )}
+        {!passwordLocked && (
+          <ListRow
+            leading={icon('finger-print-outline')}
+            title={t('passkeys.title')}
+            subtitle={
+              passkeyCount !== null
+                ? passkeyCount > 0
+                  ? `${passkeyCount} ${t('passkeys.registered')}`
+                  : t('passkeys.noPasskeys')
+                : undefined
+            }
+            chevron
+            onPress={() => router.push('/(tabs)/menu/settings/passkeys')}
+          />
+        )}
+        {!passwordLocked && (
+          <ListRow
+            leading={icon('shield-checkmark-outline')}
+            title={t('mfa.title')}
+            value={mfaEnabled ? t('mfa.enabled') : t('mfa.disabled')}
+            chevron
+            onPress={() => router.push('/(tabs)/menu/settings/mfa')}
+          />
+        )}
+        {!passwordLocked && (
+          <ListRow
+            leading={icon('key-outline')}
+            title={t('settings.changePassword')}
+            chevron
+            onPress={link('https://storno.ro/reset-password')}
+          />
+        )}
       </Section>
 
       <Section title={t('settings.notifications')} separatorInset={ICON_INSET}>

@@ -79,6 +79,7 @@ export interface User {
   emailVerified: boolean
   mfaEnabled?: boolean
   hasPassword?: boolean
+  passwordLocked?: boolean
   avatarUrl?: string | null
   production: boolean
   createdAt: string
