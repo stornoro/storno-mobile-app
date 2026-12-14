@@ -1,5 +1,6 @@
 import React, {useState, useRef, useMemo } from 'react';
-import { View, Pressable, RefreshControl, StyleSheet } from 'react-native';
+import { View, Pressable, StyleSheet } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useTabPress } from '../../../src/hooks/useTabPress';
 import { useInfiniteQuery } from '@tanstack/react-query';
@@ -124,7 +125,7 @@ export default function MessagesScreen() {
         onEndReachedThreshold={0.5}
         onScroll={onScroll}
         scrollEventThrottle={16}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
+        refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={refetch} />}
         renderItem={({ item, index }) => (
           <MessageItem message={item} router={router} first={index === 0} last={index === messages.length - 1} />
         )}

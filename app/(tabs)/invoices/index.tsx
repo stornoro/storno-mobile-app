@@ -2,11 +2,11 @@ import React, { useState, useCallback, useMemo, useRef } from 'react';
 import {
   View,
   Pressable,
-  RefreshControl,
   StyleSheet,
   ActivityIndicator,
   Platform,
 } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { showToast, confirm, showActionSheet } from '../../../src/utils/feedback';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -910,7 +910,7 @@ export default function InvoiceListScreen() {
             onEndReachedThreshold={0.5}
             onScroll={onScroll}
             scrollEventThrottle={16}
-            refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={() => queryClient.invalidateQueries({ queryKey: ['invoices'] })} />}
+            refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={() => queryClient.invalidateQueries({ queryKey: ['invoices'] })} />}
             contentContainerStyle={{ paddingBottom: listBottomInset }}
             showsVerticalScrollIndicator={false}
           />

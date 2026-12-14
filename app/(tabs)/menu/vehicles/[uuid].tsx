@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, ScrollView, RefreshControl, StyleSheet, Modal, Pressable, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, ScrollView, StyleSheet, Modal, Pressable, KeyboardAvoidingView, Platform } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -70,7 +71,7 @@ export default function VehicleDetailScreen() {
     <ScrollView
       style={commonStyles.screen}
       contentContainerStyle={styles.content}
-      refreshControl={<RefreshControl refreshing={detail.isRefetching} onRefresh={() => detail.refetch()} />}
+      refreshControl={<PullRefreshControl refreshing={detail.isRefetching} onRefresh={() => detail.refetch()} />}
     >
       <View style={styles.header}>
         {vehicle.make || vehicle.model ? <ThemedText variant="secondary">{[vehicle.make, vehicle.model].filter(Boolean).join(' ')}</ThemedText> : null}

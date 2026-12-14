@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { FlashList } from '@shopify/flash-list';
 import { useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -191,7 +192,7 @@ export default function RecurringInvoicesListScreen() {
           data={grouped}
           keyExtractor={(entry) => entry.key}
           renderItem={renderItem}
-          refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.primary} />}
+          refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.primary} />}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.3}
           contentContainerStyle={{ paddingBottom: bottomInset }}

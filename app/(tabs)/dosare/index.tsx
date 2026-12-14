@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Pressable, ScrollView, RefreshControl, StyleSheet } from 'react-native';
+import { View, Pressable, ScrollView, StyleSheet } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -53,7 +54,7 @@ export default function DosareScreen() {
     <ScrollView
       style={commonStyles.screen}
       contentContainerStyle={styles.content}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={refresh} />}
+      refreshControl={<PullRefreshControl refreshing={refreshing} onRefresh={refresh} />}
     >
       {/* Portfolio */}
       {stats.data && stats.data.properties.length > 0 ? (

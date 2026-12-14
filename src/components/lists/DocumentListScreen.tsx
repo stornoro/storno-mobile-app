@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, RefreshControl, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { PullRefreshControl } from '../ui/PullRefreshControl';
 import { FlashList } from '@shopify/flash-list';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -204,7 +205,7 @@ export function DocumentListScreen<T extends { id: string; issueDate: string }>(
           keyExtractor={(entry) => entry.key}
           getItemType={(entry) => entry.type}
           renderItem={renderItem}
-          refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.primary} />}
+          refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor={colors.primary} />}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.3}
           contentContainerStyle={{ paddingBottom: bottomInset }}

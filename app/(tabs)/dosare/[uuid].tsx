@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, ScrollView, RefreshControl, StyleSheet } from 'react-native';
+import { View, ScrollView, StyleSheet } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -48,7 +49,7 @@ export default function DosarDetailScreen() {
     <ScrollView
       style={commonStyles.screen}
       contentContainerStyle={styles.content}
-      refreshControl={<RefreshControl refreshing={detail.isRefetching} onRefresh={() => { detail.refetch(); billing.refetch(); }} />}
+      refreshControl={<PullRefreshControl refreshing={detail.isRefetching} onRefresh={() => { detail.refetch(); billing.refetch(); }} />}
     >
       {/* Header */}
       <View style={styles.header}>

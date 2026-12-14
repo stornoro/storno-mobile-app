@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Pressable, RefreshControl, StyleSheet, ScrollView } from 'react-native';
+import { View, Pressable, StyleSheet, ScrollView } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { FlashList } from '@shopify/flash-list';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -138,7 +139,7 @@ export default function DeclarationsScreen() {
         ListFooterComponent={query.isFetchingNextPage ? <ThemedText variant="footnote" style={styles.loading}>{t('common.loading')}</ThemedText> : null}
         onEndReached={() => { if (query.hasNextPage && !query.isFetchingNextPage) query.fetchNextPage(); }}
         onEndReachedThreshold={0.5}
-        refreshControl={<RefreshControl refreshing={query.isRefetching && !query.isFetchingNextPage} onRefresh={() => query.refetch()} />}
+        refreshControl={<PullRefreshControl refreshing={query.isRefetching && !query.isFetchingNextPage} onRefresh={() => query.refetch()} />}
       />
     </View>
   );

@@ -2,9 +2,9 @@ import React, { useMemo, useCallback, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
-  RefreshControl,
   StyleSheet,
 } from 'react-native';
+import { PullRefreshControl } from '../../src/components/ui/PullRefreshControl';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter, useNavigation } from 'expo-router';
@@ -252,7 +252,7 @@ export default function DashboardScreen() {
 
       <ScrollView
         refreshControl={
-          <RefreshControl refreshing={isRefetching} onRefresh={onPullRefresh} />
+          <PullRefreshControl refreshing={isRefetching} onRefresh={onPullRefresh} />
         }
         contentContainerStyle={[
           styles.content,

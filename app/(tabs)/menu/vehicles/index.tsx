@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, ScrollView, Pressable, RefreshControl, StyleSheet } from 'react-native';
+import { View, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -52,7 +53,7 @@ export default function VehiclesScreen() {
     <ScrollView
       style={commonStyles.screen}
       contentContainerStyle={styles.content}
-      refreshControl={<RefreshControl refreshing={list.isRefetching || upcoming.isRefetching} onRefresh={refresh} />}
+      refreshControl={<PullRefreshControl refreshing={list.isRefetching || upcoming.isRefetching} onRefresh={refresh} />}
     >
       {/* Upcoming expiries */}
       <Section title={t('vehicles.upcoming')} footer={t('vehicles.upcomingHint')} style={styles.inset} separatorInset={72}>

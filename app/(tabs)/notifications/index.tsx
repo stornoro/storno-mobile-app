@@ -2,9 +2,9 @@ import React, {useRef, useMemo } from 'react';
 import {
   View,
   Pressable,
-  RefreshControl,
   StyleSheet,
 } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { showToast } from '../../../src/utils/feedback';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -260,7 +260,7 @@ export default function NotificationsScreen() {
         onEndReachedThreshold={0.5}
         onScroll={onScroll}
         scrollEventThrottle={16}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
+        refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={refetch} />}
         renderItem={({ item, index }: { item: Notification; index: number }) => {
           const hasDownload = !!(item.data as Record<string, unknown> | null)?.downloadUrl;
           const iconInfo = getNotificationIconMap(colors)[item.type] || getDefaultNotificationIcon(colors);

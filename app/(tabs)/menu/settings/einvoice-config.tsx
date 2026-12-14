@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, ScrollView, StyleSheet, ActivityIndicator, Modal, RefreshControl, Platform } from 'react-native';
+import { View, ScrollView, StyleSheet, ActivityIndicator, Modal, Platform } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { Switch } from '../../../../src/components/ui/Switch';
 import { Stack } from 'expo-router';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
@@ -235,7 +236,7 @@ export default function EInvoiceConfigScreen() {
       ) : null}
       <ScrollView
         contentContainerStyle={styles.content}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
         <ThemedText variant="secondary" style={styles.description}>{t('einvoiceConfig.description')}</ThemedText>
 

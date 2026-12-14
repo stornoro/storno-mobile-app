@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, StyleSheet, ActivityIndicator, Modal, RefreshControl, Platform } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Modal, Platform } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { Switch } from '../../../../src/components/ui/Switch';
 import { Stack } from 'expo-router';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
@@ -313,7 +314,7 @@ export default function WebhooksScreen() {
         keyExtractor={item => item.id}
         renderItem={renderWebhookItem}
         contentContainerStyle={styles.list}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
         ListEmptyComponent={
           <View style={[styles.center, styles.empty]}>
             <Icon name="code-slash-outline" size={48} color={colors.textTertiary} />

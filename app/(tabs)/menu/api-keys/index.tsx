@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, RefreshControl, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { Stack } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
 import { showToast, confirm, showActionSheet } from '../../../../src/utils/feedback';
@@ -251,7 +252,7 @@ export default function ApiKeysScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         ListEmptyComponent={<EmptyState icon="key-outline" title={t('apiKeys.noKeys')} />}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={refetch} />}
+        refreshControl={<PullRefreshControl refreshing={false} onRefresh={refetch} />}
         renderItem={({ item, index }: { item: ApiKey; index: number }) => {
           const editable = canManage && !item.revokedAt;
           const actions: ContextMenuAction[] = editable ? [

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, FlatList, RefreshControl, StyleSheet } from 'react-native';
+import { View, FlatList, StyleSheet } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { showToast, confirm } from '../../../../src/utils/feedback';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useQuery, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
@@ -348,7 +349,7 @@ export default function ClientDetailScreen() {
         onEndReached={() => { if (showLoadMore && !isFetchingNextPage) fetchNextPage(); }}
         onEndReachedThreshold={0.5}
         contentContainerStyle={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm, paddingBottom: bottomInset }}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={false} onRefresh={onRefresh} />}
       />
 
       {/* Edit Modal */}

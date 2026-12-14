@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
-import { View, Pressable, RefreshControl, StyleSheet, ScrollView } from 'react-native';
+import { View, Pressable, StyleSheet, ScrollView } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { FlashList, type FlashListRef } from '@shopify/flash-list';
 import { useInfiniteQuery, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -167,7 +168,7 @@ export default function SpvDocumentsScreen() {
         }
         onEndReached={() => { if (hasNextPage && !isFetchingNextPage) fetchNextPage(); }}
         onEndReachedThreshold={0.5}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={onRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={onRefresh} />}
         renderItem={({ item, index }) => (
           <DocumentItem
             document={item}

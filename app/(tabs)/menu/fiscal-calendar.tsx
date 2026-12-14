@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
-import { View, ScrollView, Pressable, RefreshControl, StyleSheet } from 'react-native';
+import { View, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
@@ -58,7 +59,7 @@ export default function FiscalCalendarScreen() {
     <ScrollView
       style={commonStyles.screen}
       contentContainerStyle={styles.content}
-      refreshControl={<RefreshControl refreshing={calendar.isRefetching} onRefresh={() => calendar.refetch()} />}
+      refreshControl={<PullRefreshControl refreshing={calendar.isRefetching} onRefresh={() => calendar.refetch()} />}
     >
       <View style={styles.intro}>
         <ThemedText variant="secondary">{t('fiscalCalendar.subtitle')}</ThemedText>

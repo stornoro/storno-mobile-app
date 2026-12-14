@@ -3,10 +3,10 @@ import {
   View,
   Pressable,
   ScrollView,
-  RefreshControl,
   StyleSheet,
   Animated,
 } from 'react-native';
+import { PullRefreshControl } from '../../../src/components/ui/PullRefreshControl';
 import { useQuery, useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -195,7 +195,7 @@ export default function EFacturaScreen() {
       <ScreenHeader title={t('efactura.title')} subtitle={healthLabel} />
 
       <ScrollView
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={handleRefresh} />}
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >

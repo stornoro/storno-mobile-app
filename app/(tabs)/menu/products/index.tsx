@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { View, RefreshControl, StyleSheet, ActivityIndicator, Modal, Pressable } from 'react-native';
+import { View, StyleSheet, ActivityIndicator, Modal, Pressable } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { FlashList } from '@shopify/flash-list';
 import { showToast } from '../../../../src/utils/feedback';
 import { keepPreviousData, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
@@ -172,7 +173,7 @@ export default function ProductsScreen() {
         }
         onEndReached={() => { if (hasNextPage && !isFetchingNextPage) fetchNextPage(); }}
         onEndReachedThreshold={0.5}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
+        refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={refetch} />}
       />
 
       {/* Delete confirmation modal */}

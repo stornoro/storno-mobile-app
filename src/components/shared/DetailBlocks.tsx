@@ -1,7 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import * as Clipboard from 'expo-clipboard';
 import {
-  RefreshControl,
   useWindowDimensions,
   ScrollView,
   StyleSheet,
@@ -12,6 +11,7 @@ import {
   type ViewStyle,
   Pressable,
 } from 'react-native';
+import { PullRefreshControl } from '../ui/PullRefreshControl';
 import { Ionicons } from '@expo/vector-icons';
 import { Icon } from '../ui/Icon';
 import { Button } from '../ui/Button';
@@ -53,7 +53,7 @@ export function DetailScreen({ children, refreshing, onRefresh, onScroll, onScro
       <ScrollView
         style={[styles.flex, { backgroundColor: colors.groupedBackground }]}
         contentContainerStyle={{ paddingHorizontal: spacing.md, paddingTop: spacing.sm, paddingBottom: inset }}
-        refreshControl={onRefresh ? <RefreshControl refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined}
+        refreshControl={onRefresh ? <PullRefreshControl refreshing={!!refreshing} onRefresh={onRefresh} /> : undefined}
         onScroll={onScroll}
         onScrollEndDrag={onScrollEndDrag}
         scrollEventThrottle={onScroll ? 16 : undefined}

@@ -1,5 +1,6 @@
 import React, {useState } from 'react';
-import { View, RefreshControl, StyleSheet, Modal, Pressable, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { View, StyleSheet, Modal, Pressable, KeyboardAvoidingView, Platform, ScrollView } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { Switch } from '../../../../src/components/ui/Switch';
 import { Stack } from 'expo-router';
 import { FlashList } from '@shopify/flash-list';
@@ -170,7 +171,7 @@ export default function VatRatesScreen() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         ListEmptyComponent={<EmptyState icon="calculator-outline" title={t('vatRates.noRates')} />}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={refetch} />}
+        refreshControl={<PullRefreshControl refreshing={false} onRefresh={refetch} />}
         renderItem={({ item, index }: { item: VatRate; index: number }) => {
           const actions: ContextMenuAction[] = canManage ? [
             { key: 'edit', title: t('common.edit'), onSelect: () => openEdit(item) },

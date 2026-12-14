@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { View, ScrollView, RefreshControl, StyleSheet, ActivityIndicator, Modal, Pressable, KeyboardAvoidingView, Platform } from 'react-native';
+import { View, ScrollView, StyleSheet, ActivityIndicator, Modal, Pressable, KeyboardAvoidingView, Platform } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { showToast } from '../../../../src/utils/feedback';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
@@ -266,7 +267,7 @@ export default function CompaniesScreen() {
 
       <ScrollView
         contentContainerStyle={[styles.list, { paddingBottom: bottomInset }]}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={handleRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={false} onRefresh={handleRefresh} />}
         keyboardShouldPersistTaps="handled"
       >
         {/* Active companies */}

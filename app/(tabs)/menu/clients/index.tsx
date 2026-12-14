@@ -1,5 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { FlashList } from '@shopify/flash-list';
 import { showToast, confirm } from '../../../../src/utils/feedback';
 import { keepPreviousData, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
@@ -147,7 +148,7 @@ export default function ClientsScreen() {
         }
         onEndReached={() => { if (hasNextPage && !isFetchingNextPage) fetchNextPage(); }}
         onEndReachedThreshold={0.5}
-        refreshControl={<RefreshControl refreshing={isRefetching} onRefresh={refetch} />}
+        refreshControl={<PullRefreshControl refreshing={isRefetching} onRefresh={refetch} />}
       />
 
       {/* Create Client Modal */}

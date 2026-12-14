@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, RefreshControl, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet, Platform } from 'react-native';
+import { PullRefreshControl } from '../../../../src/components/ui/PullRefreshControl';
 import { FlashList } from '@shopify/flash-list';
 import { showToast, confirm, showActionSheet } from '../../../../src/utils/feedback';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -178,7 +179,7 @@ export default function TeamScreen() {
             <EmptyState icon="people-outline" title={t('team.noMembers')} />
           ) : null
         }
-        refreshControl={<RefreshControl refreshing={false} onRefresh={handleRefresh} />}
+        refreshControl={<PullRefreshControl refreshing={false} onRefresh={handleRefresh} />}
         ListHeaderComponent={
           <>
             {meta && (
