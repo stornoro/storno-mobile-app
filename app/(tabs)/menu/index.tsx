@@ -106,6 +106,7 @@ export default function MenuScreen() {
       { key: 'fiscalCalendar', icon: 'calendar-number-outline', label: t('menu.fiscalCalendar'), onPress: go('/(tabs)/menu/fiscal-calendar'), color: colors.warning, visible: can(P.DECLARATION_VIEW), keywords: ['termene', 'scadente', 'd300', 'd394', 'd100', 'd112', 'saft', 'anaf'] },
       { key: 'vehicles', icon: 'car-sport-outline', label: t('menu.vehicles'), onPress: go('/(tabs)/menu/vehicles'), color: colors.info, visible: can(P.SETTINGS_VIEW), keywords: ['parc auto', 'masina', 'rca', 'itp', 'rovinieta', 'casco', 'expirari', 'certificat'] },
       { key: 'declarations', icon: 'document-attach-outline', label: t('menu.declarations'), onPress: go('/(tabs)/menu/declarations'), color: colors.error, visible: can(P.DECLARATION_VIEW), keywords: ['declaratii', 'decont', 'd300', 'd394', 'd212', 'anaf'] },
+      { key: 'remoteSigning', icon: 'create-outline', label: t('remoteSigning.title'), onPress: go('/(tabs)/menu/remote-signing'), color: colors.primary, keywords: ['semnatura', 'semnare', 'token', 'pdf', 'agent', 'pin', 'signature'] },
     ]),
     build('financial', t('menu.financial'), [
       { key: 'bank', icon: 'card-outline', label: t('menu.bankAccounts'), onPress: go('/(tabs)/menu/bank-accounts'), color: colors.info, visible: can(P.SETTINGS_VIEW), keywords: ['iban'] },

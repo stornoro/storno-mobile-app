@@ -53,6 +53,9 @@ export default function MenuLayout() {
         <Stack.Screen name="team/edit-member" options={{ title: t('menu.editMember'), headerBackTitle: t('menu.team') }} />
         <Stack.Screen name="api-keys/index" options={{ title: t('menu.apiKeys'), headerBackTitle: t('menu.backToMenu') }} />
         <Stack.Screen name="oauth2-apps/index" options={{ title: t('menu.oauth2Apps'), headerBackTitle: t('menu.backToMenu') }} />
+        <Stack.Screen name="remote-signing/index" options={{ title: t('remoteSigning.title'), headerBackTitle: t('menu.backToMenu') }} />
+        <Stack.Screen name="remote-signing/new" options={{ title: t('remoteSigning.newTitle'), headerBackTitle: t('remoteSigning.title') }} />
+        <Stack.Screen name="remote-signing/[id]" options={{ title: t('remoteSigning.requestTitle'), headerBackTitle: t('remoteSigning.title') }} />
         <Stack.Screen name="settings/mfa" options={{ title: '2FA', headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="settings/passkeys" options={{ title: t('passkeys.title'), headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="settings/einvoice-config" options={{ title: t('einvoiceConfig.title'), headerBackTitle: t('menu.settings') }} />
