@@ -24,6 +24,7 @@ import { Section } from '../ui/Section';
 import { SegmentedControl } from '../ui/SegmentedControl';
 import { TextField } from '../ui/TextField';
 import { ThemedText } from '../ui/ThemedText';
+import { exchangeRateApi } from '../../api/exchangeRates';
 import { invoiceDefaultsApi, type VatRateOption, type UnitOfMeasureOption } from '../../api/invoiceDefaults';
 import { useCompanyStore } from '../../stores/companyStore';
 import { spacing, borderRadius, iconSizes } from '../../theme';
@@ -178,6 +179,20 @@ export default function InvoiceForm({ invoice, onSubmit, isSubmitting, refundOfI
     return null;
   });
   const [currency, setCurrency] = useState<string>(seed?.currency ?? defaultCurrency);
+  // The rate the backend will store: kept from the saved invoice until its currency or date
+  // changes, taken from the original on a refund, otherwise the last BNR rate before the issue date
+  const rateSource = refundOfInvoice && !invoice ? refundOfInvoice : invoice;
+  const keepsSourceRate = !!rateSource && rateSource.currency === currency
+    && (rateSource === refundOfInvoice || rateSource.issueDate?.split('T')[0] === toDateString(issueDate));
+  const fixedRate = keepsSourceRate ? Number(rateSource?.exchangeRate) || 0 : 0;
+  const rateDate = (keepsSourceRate && rateSource?.issueDate?.split('T')[0]) || toDateString(issueDate);
+  const { data: datedRates } = useQuery({
+    queryKey: ['exchange-rates', rateDate],
+    queryFn: () => exchangeRateApi.list(rateDate).then((r) => r.data),
+    enabled: currency !== 'RON' && !fixedRate,
+    staleTime: Infinity,
+  });
+  const invoiceRate = currency === 'RON' ? 0 : fixedRate || datedRates?.rates[currency] || 0;
   const [notes, setNotes] = useState<string>(seed?.notes ?? '');
   const [paymentTerms, setPaymentTerms] = useState<string>(seed?.paymentTerms ?? '');
   const [deliveryLocation, setDeliveryLocation] = useState<string>(invoice?.deliveryLocation ?? '');
@@ -509,8 +524,8 @@ export default function InvoiceForm({ invoice, onSubmit, isSubmitting, refundOfI
   }));
   const showSeries = !isEditing || invoice?.status === 'draft';
   const noSeries = filteredSeries.length === 0 && seriesData !== undefined;
-  const rateInfo = currency !== 'RON' && exchangeRates[currency]
-    ? `1 ${currency} = ${exchangeRates[currency].toFixed(4)} RON (BNR ${defaults?.exchangeRateDate ?? ''})`
+  const rateInfo = invoiceRate
+    ? `1 ${currency} = ${invoiceRate.toFixed(4)} RON${fixedRate ? '' : ` (BNR ${datedRates?.date ?? ''})`}`
     : undefined;
 
   return (
@@ -683,10 +698,10 @@ export default function InvoiceForm({ invoice, onSubmit, isSubmitting, refundOfI
           <KeyValueRow label={t('common.subtotal')} value={`${formatAmount(totals.subtotal)} ${currency}`} tabular />
           <KeyValueRow label={t('common.vat')} value={`${formatAmount(totals.vatTotal)} ${currency}`} tabular />
           <KeyValueRow label={t('common.total')} value={`${formatAmount(totals.total)} ${currency}`} tabular strong />
-          {currency !== 'RON' && exchangeRates[currency] && totals.total > 0 ? (
+          {invoiceRate && totals.total > 0 ? (
             <KeyValueRow
               label={t('invoices.ronEquivalent')}
-              value={`~ ${formatAmount(totals.total * exchangeRates[currency])} RON`}
+              value={`~ ${formatAmount(totals.total * invoiceRate)} RON`}
               tabular
             />
           ) : null}

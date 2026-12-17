@@ -14,8 +14,9 @@ export interface ConvertResponse {
 }
 
 export const exchangeRateApi = {
-  list: () =>
-    client.get<ExchangeRatesResponse>('/v1/exchange-rates'),
+  /** With `date`, the rates an invoice with that tax date uses; otherwise the latest ones. */
+  list: (date?: string) =>
+    client.get<ExchangeRatesResponse>('/v1/exchange-rates', { params: date ? { date } : undefined }),
 
   convert: (amount: number, from: string, to: string) =>
     client.get<ConvertResponse>('/v1/exchange-rates/convert', {
