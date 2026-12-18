@@ -1,6 +1,6 @@
 {
   "name": "storno-mobile-app",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Mobile app for the Storno.ro e-invoicing platform \u2014 built with React Native and Expo",
   "main": "index.ts",
   "repository": {

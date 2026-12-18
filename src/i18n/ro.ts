@@ -3278,7 +3278,7 @@ export default {
     },
     failure: {
       wrongPinTitle: 'PIN greșit',
-      wrongPin: 'Tokenul a refuzat PIN-ul, iar încercarea se numără și pe token. Două încercări eșuate la rând blochează semnarea de la distanță, deci încă una o blochează până o deblochezi de la calculator.',
+      wrongPin: 'Tokenul a refuzat PIN-ul, iar încercarea se numără și pe token. Două încercări eșuate la rând blochează semnarea de la distanță până o deblochezi de la calculator. Verifică PIN-ul înainte să încerci din nou.',
       lockedTitle: 'Semnarea de la distanță este blocată',
       locked: 'Au fost două încercări eșuate la rând. Se deblochează doar de la calculator: în Storno, la Setări, „Semnare de la distanță”. Verifică PIN-ul înainte să încerci din nou.',
       expired: 'Confirmarea cu PIN a expirat înainte să ajungă la calculator. Trimite din nou.',

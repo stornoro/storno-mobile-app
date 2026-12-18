@@ -1,0 +1,1 @@
+Remote signing: sign PDF documents from your phone, with the token plugged into your computer. Bug fixes.

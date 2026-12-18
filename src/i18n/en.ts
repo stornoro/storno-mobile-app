@@ -3239,7 +3239,7 @@ export default {
     },
     failure: {
       wrongPinTitle: 'Wrong PIN',
-      wrongPin: 'The token refused the PIN, and the attempt counts against the token. Two failed attempts in a row lock remote signing, so one more locks it until you unlock it at the computer.',
+      wrongPin: 'The token refused the PIN, and the attempt counts against the token. Two failed attempts in a row lock remote signing until you unlock it at the computer. Check the PIN before you try again.',
       lockedTitle: 'Remote signing is locked',
       locked: 'There were two failed attempts in a row. It can only be unlocked at the computer: in Storno, Settings, "Remote signing". Check the PIN before trying again.',
       expired: 'The PIN confirmation expired before it reached the computer. Send it again.',

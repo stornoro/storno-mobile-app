@@ -150,6 +150,8 @@ export const remoteSigningApi = {
     for (const file of input.files) {
       // The order here must match the order of the hashes sealed with the PIN.
       form.append('files[]', { uri: file.uri, name: file.name, type: 'application/pdf' } as any);
+      // React Native percent-encodes the name in the multipart header, so it also goes here.
+      form.append('names[]', file.name);
     }
     // Goes through the shared client so the Authorization, X-Organization and X-Company
     // headers and the token refresh apply as everywhere else.
