@@ -1,9 +1,10 @@
 import nacl from 'tweetnacl';
 import * as Crypto from 'expo-crypto';
 import * as FileSystem from 'expo-file-system/legacy';
-import type { RemoteSigningAgent, RemoteSigningCertificate, SignRequestState } from '../api/remoteSigning';
+import type { RemoteSigningAgent, RemoteSigningCertificate, SignPlacement, SignRequestState } from '../api/remoteSigning';
 import type { StatusTone } from '../components/ui/StatusPill';
 import { timeAgo } from './date';
+import { storage } from './storage';
 
 // tweetnacl looks for window.crypto or Node's crypto module and finds neither in React Native,
 // so without this every randomBytes call (key pair, nonce) throws. expo-crypto reads the
@@ -87,6 +88,19 @@ export interface SealedPinPayload {
   hashes: string[];
   /** Unix seconds after which the agent ignores the envelope. */
   exp: number;
+  // The agent takes these three from under the seal and ignores the copies the server relays,
+  // so the server cannot swap the certificate or move the signature.
+  certificateId: string;
+  visible: boolean;
+  /** null: the position saved on the computer. */
+  placement: SignPlacement | null;
+}
+
+/** What the agent accepts: printable ASCII without spaces, 4 to 64 characters. */
+export const PIN_PATTERN = /^[\x21-\x7e]{4,64}$/;
+
+export function isValidPin(pin: string): boolean {
+  return PIN_PATTERN.test(pin);
 }
 
 /**
@@ -95,6 +109,8 @@ export interface SealedPinPayload {
  * Wire format, base64: sender public key (32) | nonce (24) | box.
  */
 export function sealPin(payload: SealedPinPayload, publicKeyBase64: string): string {
+  // The agent would refuse it anyway, and a refused envelope still costs a request.
+  if (!isValidPin(payload.pin)) throw new Error('remote-signing: PIN format not accepted');
   ensurePrng();
   const recipient = base64ToBytes(publicKeyBase64);
   if (recipient.length !== nacl.box.publicKeyLength) {
@@ -118,6 +134,52 @@ export async function sha256OfFile(uri: string): Promise<string> {
   const bytes = base64ToBytes(base64);
   const digest = await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, bytes);
   return bytesToHex(new Uint8Array(digest));
+}
+
+/**
+ * Short code of an agent key, the same one the computer shows on its settings page: SHA-256 of
+ * the 32 raw key bytes, first 8 bytes, uppercase hex in four groups, e.g. "3F9A 02BC 77D1 E840".
+ */
+export async function fingerprint(publicKeyBase64: string): Promise<string> {
+  const raw = base64ToBytes(publicKeyBase64);
+  const digest = new Uint8Array(await Crypto.digest(Crypto.CryptoDigestAlgorithm.SHA256, raw));
+  const hex = bytesToHex(digest.subarray(0, 8)).toUpperCase();
+  return hex.match(/.{4}/g)!.join(' ');
+}
+
+// Keys the person compared with the computer's screen, by agent id. The server hands out the
+// key, so without this memory a server of ill will could give its own key and read the PIN.
+const CONFIRMED_KEYS = 'remote_signing_confirmed_keys';
+// SecureStore warns above 2048 bytes; about 90 bytes per entry leaves room for 20 computers.
+const MAX_CONFIRMED = 20;
+
+async function readConfirmedKeys(): Promise<Record<string, string>> {
+  try {
+    const raw = await storage.get(CONFIRMED_KEYS);
+    const parsed = raw ? JSON.parse(raw) : {};
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    // Unreadable counts as never confirmed: the person compares the code again.
+    return {};
+  }
+}
+
+export type KeyTrust = 'confirmed' | 'new' | 'changed';
+
+export async function keyTrust(agentId: string, publicKey: string): Promise<KeyTrust> {
+  const known = (await readConfirmedKeys())[agentId];
+  if (!known) return 'new';
+  return known === publicKey ? 'confirmed' : 'changed';
+}
+
+/** Throws when the keystore refuses the write; the caller decides what that means. */
+export async function confirmKey(agentId: string, publicKey: string): Promise<void> {
+  const keys = await readConfirmedKeys();
+  delete keys[agentId];
+  keys[agentId] = publicKey;
+  const ids = Object.keys(keys);
+  for (const id of ids.slice(0, Math.max(0, ids.length - MAX_CONFIRMED))) delete keys[id];
+  await storage.set(CONFIRMED_KEYS, JSON.stringify(keys));
 }
 
 /** UUID v4 sent as the request `id` and sealed with the PIN. */

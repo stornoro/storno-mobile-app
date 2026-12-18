@@ -5,6 +5,10 @@ import {
   base64ToBytes,
   bytesToBase64,
   certificateCommonName,
+  confirmKey,
+  fingerprint,
+  isValidPin,
+  keyTrust,
   sealPin,
   sha256OfFile,
   signBlocker,
@@ -39,7 +43,29 @@ function openLikeAgent(sealed: string, secretKey: Uint8Array) {
   const head = nacl.box.publicKeyLength + nacl.box.nonceLength;
   const plain = nacl.box.open(raw.subarray(head), raw.subarray(nacl.box.publicKeyLength, head), raw.subarray(0, nacl.box.publicKeyLength), secretKey);
   if (!plain) throw new Error('not for this key');
-  return JSON.parse(Buffer.from(plain).toString('utf-8'));
+  const payload = JSON.parse(Buffer.from(plain).toString('utf-8'));
+  if (payload?.v !== 1 || typeof payload.requestId !== 'string' || typeof payload.pin !== 'string'
+    || !Array.isArray(payload.hashes) || !payload.hashes.every((h: unknown) => typeof h === 'string' && /^[a-f0-9]{64}$/.test(h))
+    || typeof payload.exp !== 'number' || typeof payload.certificateId !== 'string' || typeof payload.visible !== 'boolean'
+    || (payload.placement !== null && (typeof payload.placement !== 'object' || Array.isArray(payload.placement)))) {
+    throw new Error('envelope content malformed');
+  }
+  if (!/^[\x21-\x7e]{4,64}$/.test(payload.pin)) throw new Error('PIN has characters or a length no token accepts');
+  return payload;
+}
+
+function envelope(overrides: Record<string, unknown> = {}) {
+  return {
+    v: 1 as const,
+    requestId: randomUUID(),
+    pin: '123456',
+    hashes: ['a'.repeat(64)],
+    exp: 1_900_000_000,
+    certificateId: 'pkcs11:token-exemplu:01',
+    visible: true,
+    placement: null,
+    ...overrides,
+  };
 }
 
 function agent(overrides: Partial<RemoteSigningAgent> = {}): RemoteSigningAgent {
@@ -69,7 +95,7 @@ describe('remote signing helpers', () => {
 
   it('seals a payload the agent can open with its secret key', () => {
     const recipient = nacl.box.keyPair();
-    const payload = { v: 1 as const, requestId: randomUUID(), pin: '123456', hashes: ['a'.repeat(64)], exp: 1_900_000_000 };
+    const payload = envelope();
     const sealed = sealPin(payload, Buffer.from(recipient.publicKey).toString('base64'));
     expect(openLikeAgent(sealed, recipient.secretKey)).toEqual(payload);
     // Long enough for the backend's own check (key + nonce + tag + message).
@@ -79,7 +105,48 @@ describe('remote signing helpers', () => {
   });
 
   it('refuses a public key of the wrong length', () => {
-    expect(() => sealPin({ v: 1, requestId: 'x', pin: '1', hashes: [], exp: 0 }, 'AAAA')).toThrow();
+    expect(() => sealPin(envelope(), 'AAAA')).toThrow();
+  });
+
+  it('carries certificate, visibility and placement under the seal', () => {
+    const recipient = nacl.box.keyPair();
+    const key = Buffer.from(recipient.publicKey).toString('base64');
+    const hidden = envelope({ visible: false });
+    expect(openLikeAgent(sealPin(hidden, key), recipient.secretKey)).toEqual(hidden);
+    const placed = envelope({ placement: { page: -1, x: 0.6, y: 0.8, width: 0.3, height: 0.1 } });
+    expect(openLikeAgent(sealPin(placed, key), recipient.secretKey)).toEqual(placed);
+  });
+
+  it('accepts only the PIN format the agent accepts, and never seals another', () => {
+    for (const pin of ['1234', 'Ab#9xY!z', '~'.repeat(64)]) expect(isValidPin(pin)).toBe(true);
+    for (const pin of ['', '123', '12 34', 'parolă1', '1'.repeat(65), '1234\n', '\t1234']) expect(isValidPin(pin)).toBe(false);
+    const key = Buffer.from(nacl.box.keyPair().publicKey).toString('base64');
+    expect(() => sealPin(envelope({ pin: '12 34' }), key)).toThrow();
+  });
+
+  it('prints the key fingerprint the way the computer does', async () => {
+    const raw = randomBytes(32);
+    const hex = createHash('sha256').update(raw).digest('hex').slice(0, 16).toUpperCase();
+    const expected = `${hex.slice(0, 4)} ${hex.slice(4, 8)} ${hex.slice(8, 12)} ${hex.slice(12, 16)}`;
+    const code = await fingerprint(raw.toString('base64'));
+    expect(code).toBe(expected);
+    expect(code).toMatch(/^[0-9A-F]{4}( [0-9A-F]{4}){3}$/);
+  });
+
+  it('remembers confirmed keys and notices a changed one', async () => {
+    const first = Buffer.from(randomBytes(32)).toString('base64');
+    const second = Buffer.from(randomBytes(32)).toString('base64');
+    await expect(keyTrust('agent-1', first)).resolves.toBe('new');
+    await confirmKey('agent-1', first);
+    await expect(keyTrust('agent-1', first)).resolves.toBe('confirmed');
+    await expect(keyTrust('agent-1', second)).resolves.toBe('changed');
+    await expect(keyTrust('agent-2', first)).resolves.toBe('new');
+  });
+
+  it('treats an unreadable store as not confirmed', async () => {
+    const SecureStore = jest.requireMock<{ getItemAsync: jest.Mock }>('expo-secure-store');
+    SecureStore.getItemAsync.mockRejectedValueOnce(new Error('keystore locked'));
+    await expect(keyTrust('agent-1', 'x')).resolves.toBe('new');
   });
 
   it('hashes the exact bytes of the file', async () => {

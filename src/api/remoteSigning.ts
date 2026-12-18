@@ -31,6 +31,8 @@ export interface RemoteSigningAgentsResponse {
   ttlSeconds: number;
   maxDocuments: number;
   maxFileBytes: number;
+  /** All files of one request together. */
+  maxTotalBytes: number;
   data: RemoteSigningAgent[];
 }
 
@@ -86,6 +88,7 @@ export type CreateSignRequestErrorCode =
   | 'CERTIFICATE_UNAVAILABLE'
   | 'DUPLICATE_REQUEST'
   | 'FILE_TOO_LARGE'
+  | 'TOTAL_TOO_LARGE'
   | 'FILE_TYPE'
   | 'DOCUMENT_COUNT'
   | 'INVALID_SEALED'
@@ -93,6 +96,15 @@ export type CreateSignRequestErrorCode =
   | 'INVALID_PLACEMENT'
   | 'TOO_MANY_REQUESTS'
   | 'UPLOAD_FAILED';
+
+/** Fractions of the page, origin top left; page is 1-based or -1 for the last page. */
+export interface SignPlacement {
+  page: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
 
 export interface SignRequestFile {
   uri: string;
@@ -105,6 +117,8 @@ export interface CreateSignRequestInput {
   certificateId: string;
   sealed: string;
   visible: boolean;
+  /** Must be the same value that was sealed with the PIN. */
+  placement: SignPlacement | null;
   files: SignRequestFile[];
 }
 
@@ -130,8 +144,9 @@ export const remoteSigningApi = {
     form.append('agentId', input.agentId);
     form.append('certificateId', input.certificateId);
     form.append('sealed', input.sealed);
-    // No `placement`: with visible=1 the computer uses the position saved in the agent.
     form.append('visible', input.visible ? '1' : '0');
+    // Left out when null: with visible=1 the computer then uses the position saved in the agent.
+    if (input.placement) form.append('placement', JSON.stringify(input.placement));
     for (const file of input.files) {
       // The order here must match the order of the hashes sealed with the PIN.
       form.append('files[]', { uri: file.uri, name: file.name, type: 'application/pdf' } as any);

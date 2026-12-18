@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, ScrollView, StyleSheet, Platform } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useQuery } from '@tanstack/react-query';
@@ -13,7 +13,7 @@ import { Icon } from '../../../../src/components/ui/Icon';
 import { Button, ListRow, Section, StatusPill, ThemedText } from '../../../../src/components/ui';
 import { toneColor, toneTextColor } from '../../../../src/utils/detailStatus';
 import { formatDateTime } from '../../../../src/utils/date';
-import { agentStatus, agentStatusLine, agentStatusTone, requestStateTone, signBlocker } from '../../../../src/utils/remoteSigning';
+import { agentStatus, agentStatusLine, agentStatusTone, fingerprint, requestStateTone, signBlocker } from '../../../../src/utils/remoteSigning';
 import { spacing } from '../../../../src/theme';
 import { useTheme } from '../../../../src/hooks/useTheme';
 
@@ -159,6 +159,13 @@ function AgentRow({ agent }: { agent: RemoteSigningAgent }) {
   const status = agentStatus(agent);
   const tone = agentStatusTone(status);
   const line = agentStatusLine(agent, t);
+  // The same code the computer shows on its settings page, for a check at any time.
+  const [code, setCode] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fingerprint(agent.publicKey).then((c) => { if (alive) setCode(c); }).catch(() => {});
+    return () => { alive = false; };
+  }, [agent.publicKey]);
 
   return (
     <ListRow
@@ -169,6 +176,11 @@ function AgentRow({ agent }: { agent: RemoteSigningAgent }) {
           <ThemedText variant="footnote" color={toneTextColor(tone)}>{line}</ThemedText>
           {status === 'locked' ? (
             <ThemedText variant="footnote" color="secondary">{t('remoteSigning.status.lockedHelp')}</ThemedText>
+          ) : null}
+          {code ? (
+            <ThemedText variant="footnote" color="tertiary" style={styles.mono} selectable>
+              {t('remoteSigning.status.code', { code })}
+            </ThemedText>
           ) : null}
         </View>
       }
@@ -207,5 +219,6 @@ const styles = StyleSheet.create({
   step: { flexDirection: 'row', alignItems: 'center', gap: spacing.smd, padding: spacing.md },
   stepNumber: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   agentLines: { gap: 2 },
+  mono: { fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
   tile: { width: 30, height: 30, borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
 });
