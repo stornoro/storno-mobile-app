@@ -4,13 +4,24 @@ import * as SecureStore from 'expo-secure-store';
 import { STORAGE_KEYS } from './constants';
 
 /**
- * Keys that hold no secret and can grow past what the keystore accepts. They live in
- * AsyncStorage: the cached user profile (the /me answer is well over SecureStore's 2048-byte
+ * Keys that hold no secret. They live in AsyncStorage, among them the cached user profile (the /me answer is well over SecureStore's 2048-byte
  * limit, and on some Android devices the keystore then rejects the write with a
  * NullPointerException wrapped in "The 3rd argument cannot be cast to SecureStoreOptions").
  * Values written by older versions to SecureStore are still read once and moved over.
  */
-const PLAIN_KEYS = new Set<string>([STORAGE_KEYS.USER]);
+const PLAIN_KEYS = new Set<string>([
+  STORAGE_KEYS.USER,
+  // Settings hold no secret either. One Android keystore kept rejecting a write about a minute
+  // after login with the same NullPointerException (Sentry STORNO-MOBILE-9, 1.6.3 to 1.8.0), and
+  // nothing showed which key; none of these needs the keystore. The biometric switch stays there.
+  STORAGE_KEYS.SELECTED_COMPANY_ID,
+  STORAGE_KEYS.SERVER_HOST,
+  STORAGE_KEYS.NOTIFICATIONS_ENABLED,
+  STORAGE_KEYS.LANGUAGE,
+  STORAGE_KEYS.THEME_PREFERENCE,
+  STORAGE_KEYS.PUSH_TOKEN,
+  STORAGE_KEYS.VERSION_DISMISSED,
+]);
 
 /**
  * The keychain/keystore can refuse a call for reasons the app cannot act on: an entry written by

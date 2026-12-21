@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Stack, useRouter, useSegments } from 'expo-router';
+import { Stack, useNavigationContainerRef, useRouter, useSegments } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { StatusBar } from 'expo-status-bar';
@@ -44,6 +44,7 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
   const pendingSalesLoad = usePendingSalesStore((s) => s.load);
   const segments = useSegments();
   const router = useRouter();
+  const navigationRef = useNavigationContainerRef();
 
   // Drains queued offline sales when connectivity returns
   usePendingSalesDrainer();
@@ -71,14 +72,30 @@ function AuthGuard({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isLoading) return;
 
-    const inAuthGroup = segments[0] === '(auth)';
-
-    if (!isAuthenticated && !inAuthGroup && !mfaPending) {
-      router.replace('/(auth)/login');
-    } else if (isAuthenticated && inAuthGroup) {
-      router.replace('/(tabs)');
-    }
-  }, [isAuthenticated, isLoading, mfaPending, segments, router]);
+    // On Android a recreated activity can run this before the root navigator is ready, and
+    // navigating then throws "Attempted to navigate before mounting the Root Layout component"
+    // (Sentry STORNO-MOBILE-B). Wait for the navigator the same way expo-router checks it.
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const redirect = () => {
+      if (cancelled) return;
+      if (!navigationRef.isReady()) {
+        timer = setTimeout(redirect, 50);
+        return;
+      }
+      const inAuthGroup = segments[0] === '(auth)';
+      if (!isAuthenticated && !inAuthGroup && !mfaPending) {
+        router.replace('/(auth)/login');
+      } else if (isAuthenticated && inAuthGroup) {
+        router.replace('/(tabs)');
+      }
+    };
+    redirect();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [isAuthenticated, isLoading, mfaPending, segments, router, navigationRef]);
 
   usePushNotifications();
   useVersionCheck();

@@ -71,4 +71,31 @@ describe('storage', () => {
       expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith(STORAGE_KEYS.USER);
     });
   });
+
+  describe('settings', () => {
+    it('never reach the keystore, and a write that fails does not throw', async () => {
+      await storage.set(STORAGE_KEYS.SELECTED_COMPANY_ID, 'c1');
+      expect(SecureStore.setItemAsync).not.toHaveBeenCalledWith(STORAGE_KEYS.SELECTED_COMPANY_ID, expect.anything());
+      expect(await storage.get(STORAGE_KEYS.SELECTED_COMPANY_ID)).toBe('c1');
+
+      jest.spyOn(AsyncStorage, 'setItem').mockRejectedValueOnce(new Error('disk full'));
+      await expect(storage.set(STORAGE_KEYS.LANGUAGE, 'ro')).resolves.toBeUndefined();
+    });
+
+    it('a value an older version left in the keystore is moved over', async () => {
+      await AsyncStorage.removeItem(STORAGE_KEYS.THEME_PREFERENCE);
+      await SecureStore.setItemAsync(STORAGE_KEYS.THEME_PREFERENCE, 'dark');
+
+      expect(await storage.get(STORAGE_KEYS.THEME_PREFERENCE)).toBe('dark');
+      expect(await AsyncStorage.getItem(STORAGE_KEYS.THEME_PREFERENCE)).toBe('dark');
+    });
+
+    it('tokens and the biometric switch stay in the keystore', async () => {
+      await storage.set(STORAGE_KEYS.ACCESS_TOKEN, 't');
+      await storage.set(STORAGE_KEYS.BIOMETRIC_ENABLED, 'true');
+
+      expect(SecureStore.setItemAsync).toHaveBeenCalledWith(STORAGE_KEYS.ACCESS_TOKEN, 't');
+      expect(SecureStore.setItemAsync).toHaveBeenCalledWith(STORAGE_KEYS.BIOMETRIC_ENABLED, 'true');
+    });
+  });
 });
