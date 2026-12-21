@@ -29,10 +29,10 @@ export default function MenuLayout() {
         <Stack.Screen name="products/index" options={{ title: t('menu.products'), headerBackTitle: t('menu.backToMenu') }} />
         <Stack.Screen name="products/[uuid]" options={{ title: t('menu.productDetails'), headerBackTitle: t('menu.products') }} />
         <Stack.Screen name="products/new" options={{ title: t('menu.newProduct'), headerBackTitle: t('menu.products') }} />
-        <Stack.Screen name="bank-accounts/index" options={{ title: t('menu.bankAccounts'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="document-series/index" options={{ title: t('menu.documentSeries'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="vat-rates/index" options={{ title: t('menu.vatRates'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="email-templates/index" options={{ title: t('menu.emailTemplates'), headerBackTitle: t('menu.backToMenu') }} />
+        <Stack.Screen name="bank-accounts/index" options={{ title: t('menu.bankAccounts'), headerBackTitle: t('menu.settings') }} />
+        <Stack.Screen name="document-series/index" options={{ title: t('menu.documentSeries'), headerBackTitle: t('menu.settings') }} />
+        <Stack.Screen name="vat-rates/index" options={{ title: t('menu.vatRates'), headerBackTitle: t('menu.settings') }} />
+        <Stack.Screen name="email-templates/index" options={{ title: t('menu.emailTemplates'), headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="fiscal-calendar" options={{ title: t('menu.fiscalCalendar'), headerBackTitle: t('menu.backToMenu') }} />
         <Stack.Screen name="vehicles/index" options={{ title: t('menu.vehicles'), headerBackTitle: t('menu.backToMenu') }} />
         <Stack.Screen name="vehicles/[uuid]" options={{ title: t('menu.vehicleDetails'), headerBackTitle: t('menu.vehicles') }} />
@@ -47,13 +47,13 @@ export default function MenuLayout() {
         <Stack.Screen name="settings/calendar" options={{ title: t('calendarFeed.title'), headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="settings/webhooks" options={{ title: t('webhooks.title'), headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="settings/profile" options={{ title: t('menu.profile'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="settings/organization" options={{ title: t('menu.organization'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="team/index" options={{ title: t('menu.team'), headerBackTitle: t('menu.backToMenu') }} />
+        <Stack.Screen name="settings/organization" options={{ title: t('menu.organization'), headerBackTitle: t('menu.settings') }} />
+        <Stack.Screen name="team/index" options={{ title: t('menu.team'), headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="team/invite" options={{ title: t('menu.inviteMember'), headerBackTitle: t('menu.team') }} />
         <Stack.Screen name="team/edit-member" options={{ title: t('menu.editMember'), headerBackTitle: t('menu.team') }} />
-        <Stack.Screen name="api-keys/index" options={{ title: t('menu.apiKeys'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="oauth2-apps/index" options={{ title: t('menu.oauth2Apps'), headerBackTitle: t('menu.backToMenu') }} />
-        <Stack.Screen name="remote-signing/index" options={{ title: t('remoteSigning.title'), headerBackTitle: t('menu.backToMenu') }} />
+        <Stack.Screen name="api-keys/index" options={{ title: t('menu.apiKeys'), headerBackTitle: t('menu.settings') }} />
+        <Stack.Screen name="oauth2-apps/index" options={{ title: t('menu.oauth2Apps'), headerBackTitle: t('menu.settings') }} />
+        <Stack.Screen name="remote-signing/index" options={{ title: t('remoteSigning.title'), headerBackTitle: t('menu.settings') }} />
         <Stack.Screen name="remote-signing/new" options={{ title: t('remoteSigning.newTitle'), headerBackTitle: t('remoteSigning.title') }} />
         <Stack.Screen name="remote-signing/[id]" options={{ title: t('remoteSigning.requestTitle'), headerBackTitle: t('remoteSigning.title') }} />
         <Stack.Screen name="settings/mfa" options={{ title: '2FA', headerBackTitle: t('menu.settings') }} />

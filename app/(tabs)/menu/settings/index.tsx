@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import * as LocalAuthentication from 'expo-local-authentication';
 import Constants from 'expo-constants';
 import { useAuthStore } from '../../../../src/stores/authStore';
+import { useCompanyStore } from '../../../../src/stores/companyStore';
 import { useStepUpMfa } from '../../../../src/hooks/useStepUpMfa';
 import { usePermissions } from '../../../../src/hooks/usePermissions';
 import { P } from '../../../../src/utils/permissions';
@@ -31,6 +32,8 @@ export default function SettingsScreen() {
   const user = useAuthStore((s) => s.user);
   const logout = useAuthStore((s) => s.logout);
   const { can } = usePermissions();
+  // a person-type company has no series, VAT rates or email templates to configure
+  const isIndividual = useCompanyStore((st) => !!st.currentCompany()?.isIndividual);
   const {
     serverHost,
     setServerHost,
@@ -252,6 +255,23 @@ export default function SettingsScreen() {
     Linking.openURL(url).catch(() => showToast.error(t('common.error')));
   };
 
+  const go = (route: string) => () => router.push(route as any);
+  const row = (name: React.ComponentProps<typeof Icon>['name'], title: string, route: string) => (
+    <ListRow key={route} leading={icon(name)} title={title} chevron onPress={go(route)} />
+  );
+  // Rows that depend on a permission are built first, so a group with none of them is not drawn.
+  const companyRows = [
+    can(P.SETTINGS_VIEW) && row('card-outline', t('menu.bankAccounts'), '/(tabs)/menu/bank-accounts'),
+    !isIndividual && can(P.SERIES_VIEW) && row('list-outline', t('menu.documentSeries'), '/(tabs)/menu/document-series'),
+    !isIndividual && can(P.SETTINGS_VIEW) && row('calculator-outline', t('menu.vatRates'), '/(tabs)/menu/vat-rates'),
+  ].filter(Boolean);
+  const developerRows = [
+    can(P.API_KEY_VIEW) && row('key-outline', t('menu.apiKeys'), '/(tabs)/menu/api-keys'),
+    can(P.OAUTH2_APP_VIEW) && row('apps-outline', t('menu.oauth2Apps'), '/(tabs)/menu/oauth2-apps'),
+    can(P.WEBHOOK_VIEW) && row('code-slash-outline', t('webhooks.title'), '/(tabs)/menu/settings/webhooks'),
+  ].filter(Boolean);
+
+
   return (
     <ScrollView
       style={{ backgroundColor: colors.groupedBackground }}
@@ -284,6 +304,18 @@ export default function SettingsScreen() {
           leading={icon('time-outline')}
           title={t('settings.timezone')}
           value={user?.timezone ?? 'Europe/Bucharest'}
+        />
+        <ListRow
+          leading={icon('notifications-outline')}
+          title={t('settings.notificationPreferences')}
+          chevron
+          onPress={go('/(tabs)/menu/settings/notifications')}
+        />
+        <ListRow
+          leading={icon('calendar-outline')}
+          title={t('calendarFeed.title')}
+          chevron
+          onPress={go('/(tabs)/menu/settings/calendar')}
         />
       </Section>
 
@@ -350,38 +382,58 @@ export default function SettingsScreen() {
         )}
       </Section>
 
-      <Section title={t('settings.notifications')} separatorInset={ICON_INSET}>
+      <Section title={t('settings.organizationGroup')} separatorInset={ICON_INSET}>
         <ListRow
-          leading={icon('notifications-outline')}
-          title={t('settings.notificationPreferences')}
+          leading={icon('briefcase-outline')}
+          title={t('menu.organization')}
           chevron
-          onPress={() => router.push('/(tabs)/menu/settings/notifications')}
+          onPress={go('/(tabs)/menu/settings/organization')}
         />
-        <ListRow
-          leading={icon('calendar-outline')}
-          title={t('calendarFeed.title')}
-          chevron
-          onPress={() => router.push('/(tabs)/menu/settings/calendar' as any)}
-        />
+        {can(P.ORG_MANAGE_MEMBERS) && (
+          <ListRow
+            leading={icon('people-circle-outline')}
+            title={t('menu.teamMembers')}
+            chevron
+            onPress={go('/(tabs)/menu/team')}
+          />
+        )}
       </Section>
 
-      <Section title={t('einvoiceConfig.sectionTitle')} separatorInset={ICON_INSET}>
+      {companyRows.length > 0 && (
+        <Section title={t('settings.companyGroup')} separatorInset={ICON_INSET}>
+          {companyRows}
+        </Section>
+      )}
+
+      {!isIndividual && can(P.EMAIL_TEMPLATE_VIEW) && (
+        <Section title={t('settings.documentsGroup')} separatorInset={ICON_INSET}>
+          <ListRow
+            leading={icon('mail-outline')}
+            title={t('menu.emailTemplates')}
+            chevron
+            onPress={go('/(tabs)/menu/email-templates')}
+          />
+        </Section>
+      )}
+
+      <Section title={t('settings.connectionsGroup')} separatorInset={ICON_INSET}>
         <ListRow
           leading={icon('document-text-outline')}
           title={t('einvoiceConfig.title')}
           chevron
-          onPress={() => router.push('/(tabs)/menu/settings/einvoice-config')}
+          onPress={go('/(tabs)/menu/settings/einvoice-config')}
+        />
+        <ListRow
+          leading={icon('create-outline')}
+          title={t('remoteSigning.title')}
+          chevron
+          onPress={go('/(tabs)/menu/remote-signing')}
         />
       </Section>
 
-      {can(P.WEBHOOK_VIEW) && (
+      {developerRows.length > 0 && (
         <Section title={t('settings.developers')} separatorInset={ICON_INSET}>
-          <ListRow
-            leading={icon('code-slash-outline')}
-            title={t('webhooks.title')}
-              chevron
-            onPress={() => router.push('/(tabs)/menu/settings/webhooks')}
-          />
+          {developerRows}
         </Section>
       )}
 

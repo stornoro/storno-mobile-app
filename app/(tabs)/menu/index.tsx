@@ -106,26 +106,15 @@ export default function MenuScreen() {
       { key: 'fiscalCalendar', icon: 'calendar-number-outline', label: t('menu.fiscalCalendar'), onPress: go('/(tabs)/menu/fiscal-calendar'), color: colors.warning, visible: can(P.DECLARATION_VIEW), keywords: ['termene', 'scadente', 'd300', 'd394', 'd100', 'd112', 'saft', 'anaf'] },
       { key: 'vehicles', icon: 'car-sport-outline', label: t('menu.vehicles'), onPress: go('/(tabs)/menu/vehicles'), color: colors.info, visible: can(P.SETTINGS_VIEW), keywords: ['parc auto', 'masina', 'rca', 'itp', 'rovinieta', 'casco', 'expirari', 'certificat'] },
       { key: 'declarations', icon: 'document-attach-outline', label: t('menu.declarations'), onPress: go('/(tabs)/menu/declarations'), color: colors.error, visible: can(P.DECLARATION_VIEW), keywords: ['declaratii', 'decont', 'd300', 'd394', 'd212', 'anaf'] },
-      { key: 'remoteSigning', icon: 'create-outline', label: t('remoteSigning.title'), onPress: go('/(tabs)/menu/remote-signing'), color: colors.primary, keywords: ['semnatura', 'semnare', 'token', 'pdf', 'agent', 'pin', 'signature'] },
     ]),
-    build('financial', t('menu.financial'), [
-      { key: 'bank', icon: 'card-outline', label: t('menu.bankAccounts'), onPress: go('/(tabs)/menu/bank-accounts'), color: colors.info, visible: can(P.SETTINGS_VIEW), keywords: ['iban'] },
-      { key: 'series', icon: 'list-outline', label: t('menu.documentSeries'), onPress: go('/(tabs)/menu/document-series'), color: colors.warning, visible: !isIndividual && can(P.SERIES_VIEW) },
-      { key: 'vat', icon: 'calculator-outline', label: t('menu.vatRates'), onPress: go('/(tabs)/menu/vat-rates'), color: colors.primary, visible: !isIndividual && can(P.SETTINGS_VIEW), keywords: ['tva'] },
+    build('reports', t('menu.reportsGroup'), [
       { key: 'vatReport', icon: 'bar-chart-outline', label: t('menu.vatReport'), onPress: go('/(tabs)/menu/reports/vat'), color: colors.success, visible: !isIndividual && can(P.REPORT_VIEW) && isModuleEnabled('reports'), keywords: ['tva', 'raport'] },
       { key: 'sales', icon: 'trending-up-outline', label: t('reports.salesAnalysis.title'), onPress: go('/(tabs)/menu/reports/sales'), color: colors.success, visible: !isIndividual && can(P.REPORT_VIEW) && isModuleEnabled('reports'), keywords: ['raport'] },
       { key: 'balances', icon: 'analytics-outline', label: t('reports.balanceAnalysis.title'), onPress: go('/(tabs)/menu/reports/balances'), color: colors.success, visible: !isIndividual && can(P.REPORT_VIEW) && isModuleEnabled('reports'), keywords: ['raport', 'solduri'] },
       { key: 'cash', icon: 'cash-outline', label: t('reports.cashRegister.title'), onPress: go('/(tabs)/menu/reports/cash-register'), color: colors.success, visible: !isIndividual && can(P.REPORT_VIEW) && isModuleEnabled('reports') && isModuleEnabled('cash_register'), keywords: ['raport', 'casa'] },
-      { key: 'emailTemplates', icon: 'mail-outline', label: t('menu.emailTemplates'), onPress: go('/(tabs)/menu/email-templates'), color: colors.primary, visible: !isIndividual && can(P.EMAIL_TEMPLATE_VIEW) },
-      { key: 'apiKeys', icon: 'key-outline', label: t('menu.apiKeys'), onPress: go('/(tabs)/menu/api-keys'), color: colors.warning, visible: can(P.API_KEY_VIEW), keywords: ['api', 'mcp'] },
-      { key: 'oauth', icon: 'apps-outline', label: t('menu.oauth2Apps'), onPress: go('/(tabs)/menu/oauth2-apps'), color: colors.info, visible: can(P.OAUTH2_APP_VIEW) },
-    ]),
-    build('team', t('menu.team'), [
-      { key: 'team', icon: 'people-circle-outline', label: t('menu.teamMembers'), onPress: go('/(tabs)/menu/team'), color: colors.info, visible: can(P.ORG_MANAGE_MEMBERS) },
     ]),
     build('account', t('menu.account'), [
       { key: 'notifications', icon: 'notifications-outline', label: t('nav.notifications'), onPress: go('/(tabs)/notifications'), color: colors.error, badge: unreadCount ?? 0, keywords: ['alerte', 'notificari'] },
-      { key: 'organization', icon: 'briefcase-outline', label: t('menu.organization'), onPress: go('/(tabs)/menu/settings/organization'), color: colors.info },
       { key: 'settings', icon: 'settings-outline', label: t('menu.settings'), onPress: go('/(tabs)/menu/settings'), color: colors.onGroupedSecondary },
       { key: 'about', icon: 'information-circle-outline', label: t('menu.about'), onPress: go('/(tabs)/menu/about'), color: colors.onGroupedSecondary },
     ]),
@@ -136,6 +125,7 @@ export default function MenuScreen() {
 
   // entries that live inside the Settings screen, so "notificari" or "parola" are found from here too
   const settingsEntries: Item[] = useMemo(() => {
+    // the configuration screens moved from this menu into Settings, kept findable from the search here
     const S = t('menu.settings');
     const inSettings = (key: string, icon: keyof typeof Ionicons.glyphMap, label: string, route: string, keywords: string[] = []): Item => ({ key: 'settings.' + key, icon, label, onPress: go(route), color: colors.onGroupedSecondary, section: S, keywords });
     return [
@@ -149,11 +139,20 @@ export default function MenuScreen() {
       inSettings('notifications', 'notifications-outline', t('settings.notificationPreferences'), '/(tabs)/menu/settings/notifications', ['notificari', 'push', 'email']),
       inSettings('einvoice', 'sync-outline', t('einvoiceConfig.title'), '/(tabs)/menu/settings/einvoice-config', ['e-factura', 'efactura', 'anaf', 'spv', 'sincronizare']),
       inSettings('webhooks', 'git-network-outline', t('webhooks.title'), '/(tabs)/menu/settings/webhooks', ['webhook', 'integrari']),
+      inSettings('organization', 'briefcase-outline', t('menu.organization'), '/(tabs)/menu/settings/organization', ['plan', 'abonament']),
+      { ...inSettings('team', 'people-circle-outline', t('menu.teamMembers'), '/(tabs)/menu/team', ['membri', 'invitatii', 'utilizatori']), visible: can(P.ORG_MANAGE_MEMBERS) },
+      { ...inSettings('bank', 'card-outline', t('menu.bankAccounts'), '/(tabs)/menu/bank-accounts', ['iban']), visible: can(P.SETTINGS_VIEW) },
+      { ...inSettings('series', 'list-outline', t('menu.documentSeries'), '/(tabs)/menu/document-series', ['numerotare', 'prefix']), visible: !isIndividual && can(P.SERIES_VIEW) },
+      { ...inSettings('vat', 'calculator-outline', t('menu.vatRates'), '/(tabs)/menu/vat-rates', ['tva']), visible: !isIndividual && can(P.SETTINGS_VIEW) },
+      { ...inSettings('emailTemplates', 'mail-outline', t('menu.emailTemplates'), '/(tabs)/menu/email-templates'), visible: !isIndividual && can(P.EMAIL_TEMPLATE_VIEW) },
+      inSettings('remoteSigning', 'create-outline', t('remoteSigning.title'), '/(tabs)/menu/remote-signing', ['semnatura', 'semnare', 'token', 'pdf', 'agent', 'pin', 'signature']),
+      { ...inSettings('apiKeys', 'key-outline', t('menu.apiKeys'), '/(tabs)/menu/api-keys', ['api', 'mcp']), visible: can(P.API_KEY_VIEW) },
+      { ...inSettings('oauth', 'apps-outline', t('menu.oauth2Apps'), '/(tabs)/menu/oauth2-apps'), visible: can(P.OAUTH2_APP_VIEW) },
       inSettings('server', 'server-outline', t('settings.server'), '/(tabs)/menu/settings', ['server', 'self-hosted', 'url']),
       inSettings('terms', 'document-outline', t('settings.termsAndConditions'), '/(tabs)/menu/settings', ['termeni', 'legal']),
       inSettings('privacy', 'shield-outline', t('settings.privacyPolicy'), '/(tabs)/menu/settings', ['confidentialitate', 'gdpr', 'legal']),
-    ];
-  }, [t, colors]);
+    ].filter((it) => it.visible !== false);
+  }, [t, colors, can, isIndividual]);
 
   const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const results = useMemo(() => {
