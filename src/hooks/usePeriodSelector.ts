@@ -1,66 +1,60 @@
-import { useState, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { resolveDatePreset, toIsoDate } from '../utils/datePresets';
+import { formatDate } from '../utils/date';
 
-export type PresetKey = 'currentMonth' | 'lastMonth' | 'currentYear' | 'allTime';
+/**
+ * A key of utils/datePresets (`thisMonth`, `quarter:2026-3`, `month:2026-03`, `all`, ...) or
+ * `custom` for a range picked by hand.
+ */
+export type PresetKey = string;
 
 export interface DateRange {
   dateFrom: string;
   dateTo: string;
 }
 
-export function usePeriodSelector(defaultPreset: PresetKey = 'currentMonth') {
-  const { t } = useTranslation();
-  const [selectedPreset, setPreset] = useState<PresetKey>(defaultPreset);
+/** The presets one tap away on the dashboard. Every other period is in the sheet. */
+export const QUICK_PRESETS = ['thisMonth', 'lastMonth', 'thisYear', 'all'] as const;
 
-  const presets = useMemo(
-    () => [
-      { label: t('dashboard.period.currentMonth'), shortLabel: t('dashboard.periodShort.currentMonth'), value: 'currentMonth' as PresetKey },
-      { label: t('dashboard.period.lastMonth'), shortLabel: t('dashboard.periodShort.lastMonth'), value: 'lastMonth' as PresetKey },
-      { label: t('dashboard.period.currentYear'), shortLabel: t('dashboard.periodShort.currentYear'), value: 'currentYear' as PresetKey },
-      { label: t('dashboard.period.allTime'), shortLabel: t('dashboard.periodShort.allTime'), value: 'allTime' as PresetKey },
-    ],
-    [t],
-  );
 
+export function usePeriodSelector(defaultPreset: PresetKey = 'thisMonth') {
+  const { t, i18n } = useTranslation();
+  const [selectedPreset, setSelectedPreset] = useState<PresetKey>(defaultPreset);
+  const [customRange, setCustomRangeState] = useState<DateRange | null>(null);
+
+  const setPreset = useCallback((preset: PresetKey) => setSelectedPreset(preset), []);
+
+  /** Sets a hand-picked range. The two ends are put in order, so the range is never inverted. */
+  const setCustomRange = useCallback((from: Date, to: Date) => {
+    const [a, b] = from.getTime() <= to.getTime() ? [from, to] : [to, from];
+    setCustomRangeState({ dateFrom: toIsoDate(a), dateTo: toIsoDate(b) });
+    setSelectedPreset('custom');
+  }, []);
+
+  /** Undefined means no date filter (all time). */
   const resolvedRange = useMemo((): DateRange | undefined => {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth();
-
-    // Format from local calendar components. toISOString() would shift the day
-    // in positive-UTC offsets (RO local midnight is the previous day in UTC),
-    // pushing each month boundary back by one day.
-    const fmt = (date: Date): string => {
-      const yy = date.getFullYear();
-      const mo = String(date.getMonth() + 1).padStart(2, '0');
-      const da = String(date.getDate()).padStart(2, '0');
-      return `${yy}-${mo}-${da}`;
-    };
-
-    switch (selectedPreset) {
-      case 'currentMonth': {
-        const from = new Date(y, m, 1);
-        const to = new Date(y, m + 1, 0);
-        return { dateFrom: fmt(from), dateTo: fmt(to) };
-      }
-      case 'lastMonth': {
-        const from = new Date(y, m - 1, 1);
-        const to = new Date(y, m, 0);
-        return { dateFrom: fmt(from), dateTo: fmt(to) };
-      }
-      case 'currentYear':
-        return { dateFrom: `${y}-01-01`, dateTo: `${y}-12-31` };
-      case 'allTime':
-        return undefined;
-      default:
-        return undefined;
-    }
-  }, [selectedPreset]);
+    if (selectedPreset === 'custom') return customRange ?? undefined;
+    const range = resolveDatePreset(selectedPreset);
+    if (!range || !range.from || !range.to) return undefined;
+    return { dateFrom: range.from, dateTo: range.to };
+  }, [selectedPreset, customRange]);
 
   const displayLabel = useMemo(() => {
-    const match = presets.find((p) => p.value === selectedPreset);
-    return match?.label ?? '';
-  }, [presets, selectedPreset]);
+    if (selectedPreset === 'custom') {
+      return customRange
+        ? `${formatDate(customRange.dateFrom)} - ${formatDate(customRange.dateTo)}`
+        : t('dashboard.period.custom');
+    }
+    if (selectedPreset === 'all') return t('dashboard.period.allTime');
+    const parametric = /^(quarter|month):(\d{4})-(\d{1,2})$/.exec(selectedPreset);
+    if (parametric) {
+      const n = Number(parametric[3]);
+      if (parametric[1] === 'quarter') return `${t('invoices.datePresets.quarterShort', { quarter: n })} ${parametric[2]}`;
+      return `${t(`invoices.datePresets.monthsShort.${n}`)} ${parametric[2]}`;
+    }
+    return t(`invoices.datePresets.${selectedPreset}`);
+  }, [selectedPreset, customRange, t, i18n.language]);
 
-  return { selectedPreset, setPreset, presets, resolvedRange, displayLabel };
+  return { selectedPreset, setPreset, customRange, setCustomRange, resolvedRange, displayLabel };
 }

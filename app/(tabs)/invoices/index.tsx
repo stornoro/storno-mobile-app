@@ -52,6 +52,8 @@ import {
 } from '../../../src/components/lists/ListChrome';
 import { formatDate } from '../../../src/utils/date';
 import { formatMoney } from '../../../src/utils/money';
+import { parseIsoDate, resolveDatePreset, toIsoDate } from '../../../src/utils/datePresets';
+import { DatePresetChips } from '../../../src/components/lists/DatePresetChips';
 import { daysOverdue, formatAmount, invoiceStatusTone, monthGroup } from '../../../src/utils/documentTone';
 import { spacing, borderRadius, shadows } from '../../../src/theme';
 import { useTheme } from '../../../src/hooks/useTheme';
@@ -85,91 +87,13 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 
 const SEGMENT_KEYS: FilterKey[] = ['all', 'outgoing', 'incoming', DocumentStatus.OVERDUE];
 
-function toDateString(d: Date): string {
-  return d.toISOString().split('T')[0];
-}
+// Local calendar day: toISOString() would move a date picked at local midnight back by one day.
+const toDateString = toIsoDate;
 
 function formatShortDate(d: Date): string {
   return d.toLocaleDateString('ro-RO', { day: '2-digit', month: 'short' });
 }
 
-interface DateShortcut {
-  key: string;
-  label: string;
-  getRange: () => { from: Date; to: Date };
-}
-
-const DATE_SHORTCUTS: DateShortcut[] = [
-  {
-    key: '7d',
-    label: 'invoices.dateRange7Days',
-    getRange: () => {
-      const to = new Date();
-      const from = new Date();
-      from.setDate(from.getDate() - 7);
-      return { from, to };
-    },
-  },
-  {
-    key: '30d',
-    label: 'invoices.dateRange30Days',
-    getRange: () => {
-      const to = new Date();
-      const from = new Date();
-      from.setDate(from.getDate() - 30);
-      return { from, to };
-    },
-  },
-  {
-    key: 'this_month',
-    label: 'invoices.dateRangeCurrentMonth',
-    getRange: () => {
-      const now = new Date();
-      const from = new Date(now.getFullYear(), now.getMonth(), 1);
-      return { from, to: now };
-    },
-  },
-  {
-    key: 'last_month',
-    label: 'invoices.dateRangeLastMonth',
-    getRange: () => {
-      const now = new Date();
-      const from = new Date(now.getFullYear(), now.getMonth() - 1, 1);
-      const to = new Date(now.getFullYear(), now.getMonth(), 0);
-      return { from, to };
-    },
-  },
-  {
-    key: 'this_quarter',
-    label: 'invoices.dateRangeCurrentQuarter',
-    getRange: () => {
-      const now = new Date();
-      const q = Math.floor(now.getMonth() / 3);
-      const from = new Date(now.getFullYear(), q * 3, 1);
-      return { from, to: now };
-    },
-  },
-  {
-    key: 'last_quarter',
-    label: 'invoices.dateRangeLastQuarter',
-    getRange: () => {
-      const now = new Date();
-      const q = Math.floor(now.getMonth() / 3);
-      const from = new Date(now.getFullYear(), (q - 1) * 3, 1);
-      const to = new Date(now.getFullYear(), q * 3, 0);
-      return { from, to };
-    },
-  },
-  {
-    key: 'this_year',
-    label: 'invoices.dateRangeCurrentYear',
-    getRange: () => {
-      const now = new Date();
-      const from = new Date(now.getFullYear(), 0, 1);
-      return { from, to: now };
-    },
-  },
-];
 export default function InvoiceListScreen() {
   const { colors } = useTheme();
   const { t } = useTranslation();
@@ -393,15 +317,14 @@ export default function InvoiceListScreen() {
   }
 
   function applyDateShortcut(key: string) {
-    const shortcut = DATE_SHORTCUTS.find((s) => s.key === key);
-    if (!shortcut) return;
     if (activeDateShortcut === key) {
       clearDateRange();
       return;
     }
-    const { from, to } = shortcut.getRange();
-    setDateFrom(from);
-    setDateTo(to);
+    const range = resolveDatePreset(key);
+    if (!range) return;
+    setDateFrom(range.from ? parseIsoDate(range.from) : null);
+    setDateTo(range.to ? parseIsoDate(range.to) : null);
     setActiveDateShortcut(key);
   }
 
@@ -1011,10 +934,8 @@ export default function InvoiceListScreen() {
             ))}
           </FilterGroup>
         )}
+        <DatePresetChips active={activeDateShortcut} onSelect={applyDateShortcut} specific />
         <FilterGroup title={t('invoices.dateRangeAction')}>
-          {DATE_SHORTCUTS.map((s) => (
-            <Chip key={s.key} label={t(s.label)} selected={s.key === activeDateShortcut} onPress={() => applyDateShortcut(s.key)} />
-          ))}
           <Chip icon="calendar-outline" label={t('invoices.dateRangeAction')} selected={!!(dateFrom || dateTo) && !activeDateShortcut} onPress={openDatePickerFromSheet} />
         </FilterGroup>
         <FilterGroup title="Export">
@@ -1036,16 +957,7 @@ export default function InvoiceListScreen() {
         resetLabel={dateFrom || dateTo ? t('common.clearDate') : undefined}
         onReset={dateFrom || dateTo ? () => { clearDateRange(); setShowDatePicker(null); } : undefined}
       >
-        <FilterGroup title={t('invoices.dateRangeAction')}>
-          {DATE_SHORTCUTS.map((s) => (
-            <Chip
-              key={s.key}
-              label={t(s.label)}
-              selected={s.key === activeDateShortcut}
-              onPress={() => { applyDateShortcut(s.key); setShowDatePicker(null); }}
-            />
-          ))}
-        </FilterGroup>
+        <DatePresetChips active={activeDateShortcut} onSelect={(key) => { applyDateShortcut(key); setShowDatePicker(null); }} />
 
         <Section>
           {(['from', 'to'] as const).map((type) => {

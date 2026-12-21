@@ -75,7 +75,7 @@ export default function DashboardScreen() {
   const selectedCompanyId = useCompanyStore((s) => s.selectedCompanyId);
   const isIndividual = useCompanyStore((s) => !!s.currentCompany()?.isIndividual);
 
-  const { selectedPreset, setPreset, presets, resolvedRange } = usePeriodSelector();
+  const { selectedPreset, setPreset, customRange, setCustomRange, resolvedRange, displayLabel } = usePeriodSelector();
   const { syncing, progress } = useSyncProgress();
 
   const dateFrom = resolvedRange?.dateFrom;
@@ -266,9 +266,11 @@ export default function DashboardScreen() {
         {editMode && customizeButton}
 
         <PeriodSelector
-          presets={presets}
           selectedPreset={selectedPreset}
+          displayLabel={displayLabel}
+          customRange={customRange}
           onSelect={setPreset}
+          onCustomRange={setCustomRange}
         />
 
         {isLoading ? (
