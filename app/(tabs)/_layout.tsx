@@ -174,7 +174,7 @@ export default function TabsLayout() {
   useCompanyRealtime();
 
   const queryClient = useQueryClient();
-  const { data: unreadData } = useQuery({
+  const { data: unreadData, dataUpdatedAt: unreadUpdatedAt } = useQuery({
     queryKey: ['unreadCount'],
     queryFn: () => notificationApi.unreadCount().then((r) => r.data),
     enabled: isAuthenticated,
@@ -182,8 +182,10 @@ export default function TabsLayout() {
   });
   const unreadCount = unreadData?.count ?? 0;
 
+  // Re-applied after every fetch (not only when the count changes) so a stale badge from a
+  // late push is corrected. Skipped until the first response so a launch never clears it.
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated || !unreadData) return;
     if (Platform.OS === 'ios') {
       setAppIconBadge(unreadCount);
     } else if (Platform.OS === 'android') {
@@ -195,7 +197,7 @@ export default function TabsLayout() {
         Notifications.dismissAllNotificationsAsync().catch(() => {});
       }
     }
-  }, [unreadCount, isAuthenticated]);
+  }, [unreadCount, unreadUpdatedAt, isAuthenticated]);
 
   useEffect(() => {
     if (!isAuthenticated) return;

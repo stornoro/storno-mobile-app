@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { NativeModules, Platform } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../stores/authStore';
 import { deviceApi } from '../api/devices';
 import { notificationApi } from '../api/notifications';
@@ -91,6 +92,7 @@ function shouldReportRegistrationError(error: any): boolean {
 export function usePushNotifications() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const router = useRouter();
+  const queryClient = useQueryClient();
   // Token the backend currently knows for this session; skips duplicate registrations.
   const registeredToken = useRef<string | null>(null);
   // In-flight registration. On a fresh install FCM emits onTokenRefresh right after
@@ -179,11 +181,13 @@ export function usePushNotifications() {
     const unsubscribe = messaging().onMessage(async (_remoteMessage: any) => {
       // Notification received while app is in foreground.
       // On iOS, Firebase does not display a heads-up banner by default.
-      // The notification data is available here for custom handling.
+      // Refresh the unread count so the icon badge follows the server.
+      queryClient.invalidateQueries({ queryKey: ['unreadCount'] });
+      queryClient.invalidateQueries({ queryKey: ['notifications'] });
     });
 
     return unsubscribe;
-  }, []);
+  }, [queryClient]);
 
   // Handle notification tap from background state
   useEffect(() => {
