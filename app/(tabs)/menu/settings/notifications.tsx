@@ -30,7 +30,7 @@ const CATEGORIES = [
   },
   {
     key: 'tokens',
-    events: ['token.expiring_soon', 'token.refresh_failed'],
+    events: ['token.expiring_soon', 'token.refresh_failed', 'token.missing'],
   },
   {
     key: 'exports',

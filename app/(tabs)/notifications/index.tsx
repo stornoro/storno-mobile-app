@@ -88,6 +88,7 @@ function getNotificationIconMap(colors: ThemeColors): Record<string, { name: key
     'sync.error': { name: 'alert-circle-outline', color: colors.error },
     'token.expiring_soon': { name: 'time-outline', color: colors.warning },
     'token.refresh_failed': { name: 'key-outline', color: colors.error },
+    'token.missing': { name: 'key-outline', color: colors.error },
     'export_ready': { name: 'archive-outline', color: colors.info },
     'payment.received': { name: 'cash-outline', color: colors.success },
   };
@@ -122,7 +123,7 @@ function getNotificationRoute(item: Notification): string | null {
     return vehicleId ? `/menu/vehicles/${vehicleId}` : '/menu/vehicles';
   }
   if (item.type === 'sync.error' || item.type === 'sync.completed') return '/efactura';
-  if (item.type === 'token.expiring_soon' || item.type === 'token.refresh_failed') return '/efactura/anaf-token';
+  if (item.type === 'token.expiring_soon' || item.type === 'token.refresh_failed' || item.type === 'token.missing') return '/efactura/anaf-token';
   return null;
 }
 
