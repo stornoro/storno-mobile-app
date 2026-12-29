@@ -1026,6 +1026,7 @@ function TimelineEntry({ dotColor, isLast, small, children }: { dotColor: string
 // ── Email audit components ──────────────────────────────────────
 
 const EMAIL_STATUS_TONE: Record<string, 'info' | 'success' | 'warning' | 'error'> = {
+  queued: 'info',
   sent: 'info',
   delivered: 'success',
   bounced: 'warning',
@@ -1053,6 +1054,7 @@ const EMAIL_EVENT_ICONS: Record<string, keyof typeof Ionicons.glyphMap> = {
 };
 
 const EMAIL_STATUS_LABELS: Record<string, string> = {
+  queued: 'emailStatusQueued',
   sent: 'emailStatusSent',
   delivered: 'emailStatusDelivered',
   bounced: 'emailStatusBounced',

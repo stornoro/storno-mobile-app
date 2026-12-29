@@ -504,6 +504,7 @@ export default {
     noEmails: 'Niciun email trimis',
     emailAuditFrom: 'De la',
     emailAuditNoEvents: 'Niciun eveniment înregistrat',
+    emailStatusQueued: 'În așteptare',
     emailStatusSent: 'Trimis',
     emailStatusDelivered: 'Livrat',
     emailStatusBounced: 'Respins',

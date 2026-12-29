@@ -503,6 +503,7 @@ export default {
     noEmails: 'No emails sent',
     emailAuditFrom: 'From',
     emailAuditNoEvents: 'No events recorded',
+    emailStatusQueued: 'Queued',
     emailStatusSent: 'Sent',
     emailStatusDelivered: 'Delivered',
     emailStatusBounced: 'Bounced',
