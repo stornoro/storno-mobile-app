@@ -15,13 +15,13 @@ import {
   TextBlock,
   type MainAction,
 } from '../../../../src/components/shared/DetailBlocks';
-import { formatMoney } from '../../../../src/utils/money';
+import { formatMoney, formatVatRate } from '../../../../src/utils/money';
 import { usePermissions } from '../../../../src/hooks/usePermissions';
 import { P } from '../../../../src/utils/permissions';
 
 export default function ProductDetailScreen() {
   const { uuid } = useLocalSearchParams<{ uuid: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { can } = usePermissions();
 
@@ -77,7 +77,7 @@ export default function ProductDetailScreen() {
         {product.code ? <KeyValueRow label={t('products.code')} value={product.code} /> : null}
         <KeyValueRow label={t('products.unitOfMeasure')} value={product.unitOfMeasure} />
         <KeyValueRow label={t('products.defaultPrice')} value={formatMoney(product.defaultPrice, product.currency)} tabular />
-        <KeyValueRow label={t('products.vatRate')} value={`${product.vatRate}%`} tabular />
+        <KeyValueRow label={t('products.vatRate')} value={formatVatRate(product.vatRate, i18n.language)} tabular />
         <KeyValueRow label={t('products.vatCategory')} value={product.vatCategoryCode} />
       </Section>
     </DetailScreen>

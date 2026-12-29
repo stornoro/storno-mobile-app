@@ -6,7 +6,7 @@
  * sanitizeDecimal — strips non-numeric characters, collapses multiple decimal points
  */
 
-import { formatMoney, formatNumber, sanitizeDecimal } from '../money';
+import { formatMoney, formatNumber, sanitizeDecimal, formatVatRate } from '../money';
 
 describe('formatMoney', () => {
   it('formats zero as "0,00 RON"', () => {
@@ -59,5 +59,21 @@ describe('sanitizeDecimal', () => {
 
   it('returns an empty string for empty input', () => {
     expect(sanitizeDecimal('')).toBe('');
+  });
+});
+
+describe('formatVatRate', () => {
+  it('drops trailing zeros', () => {
+    expect(formatVatRate('21.00', 'ro')).toBe('21%');
+    expect(formatVatRate(9, 'en')).toBe('9%');
+  });
+
+  it('uses the decimal separator of the UI language', () => {
+    expect(formatVatRate('5.50', 'ro')).toBe('5,5%');
+    expect(formatVatRate('5.50', 'en')).toBe('5.5%');
+  });
+
+  it('falls back to 0% for missing values', () => {
+    expect(formatVatRate(null)).toBe('0%');
   });
 });

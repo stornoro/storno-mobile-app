@@ -339,7 +339,7 @@ export function CheckoutSheet(props: CheckoutSheetProps) {
             />
             <View style={styles.chipRow}>
               <Chip label={`= ${formatMoney(totals.total, currency)}`} onPress={fillCashExact} />
-              <Chip label={`${t('common.next')} 5`} onPress={fillCashRound} />
+              <Chip label={t('pos.roundUpTo5')} onPress={fillCashRound} />
             </View>
 
             {cashShort ? (

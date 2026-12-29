@@ -521,7 +521,7 @@ export interface VatReportParams {
   currency?: string
   vatRate?: number
   documentType?: 'invoice' | 'credit_note'
-  finalOnly?: 1
+  finalOnly?: 0 | 1
 }
 
 export interface VatReportFilters {
@@ -551,6 +551,8 @@ export interface VatReport {
     outgoing: number
     incoming: number
   }
+  /** Rates configured and legal in the period plus the rates in use, highest first. */
+  availableVatRates?: string[]
 }
 
 // ── VAT OSS (One Stop Shop) quarterly report ─────────────────────────
@@ -622,7 +624,8 @@ export interface SalesKpiPeriodBlock {
 export interface SalesKpiSummary {
   annualTotal: SalesKpiAnnualTotal
   periodInvoiced: SalesKpiPeriodBlock
-  periodCollected: SalesKpiPeriodBlock
+  // Payments received in the period: count = invoices paid, paymentCount = the payments.
+  periodCollected: SalesKpiPeriodBlock & { paymentCount?: number }
   periodOutstanding: SalesKpiPeriodBlock
 }
 

@@ -17,6 +17,7 @@ import { Button, IconButton, Fab, ListRow, Section, SegmentedControl, StatusPill
 import { useTheme } from '../../../../src/hooks/useTheme';
 import { usePermissions } from '../../../../src/hooks/usePermissions';
 import { P } from '../../../../src/utils/permissions';
+import { formatVatRate } from '../../../../src/utils/money';
 import type { VatRate } from '../../../../src/types';
 import { ContextMenuWrapper, type ContextMenuAction } from '../../../../src/components/ui/ContextMenuWrapper';
 
@@ -25,7 +26,7 @@ const CATEGORY_CODES = ['S', 'Z', 'E', 'AE'];
 export default function VatRatesScreen() {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { can } = usePermissions();
   const queryClient = useQueryClient();
   const selectedCompanyId = useCompanyStore((s) => s.selectedCompanyId);
@@ -142,7 +143,7 @@ export default function VatRatesScreen() {
 
   function openActions(item: VatRate) {
     showActionSheet({
-      title: `${item.rate}% - ${item.label}`,
+      title: `${formatVatRate(item.rate, i18n.language)} - ${item.label}`,
       actions: [
         { label: t('common.edit'), icon: 'create-outline', onPress: () => openEdit(item) },
         { label: t('common.delete'), icon: 'trash-outline', destructive: true, onPress: () => onDelete(item) },
@@ -191,7 +192,7 @@ export default function VatRatesScreen() {
                 ]}
               >
                 <ListRow
-                  title={`${item.rate}% - ${item.label}`}
+                  title={`${formatVatRate(item.rate, i18n.language)} - ${item.label}`}
                   subtitle={`${t('vatRates.categoryCode')}: ${item.categoryCode}`}
                   onPress={() => canManage && openEdit(item)}
                   style={styles.rowFlex}

@@ -306,7 +306,7 @@ describe('CheckoutSheet', () => {
   it('"next 5" shortcut rounds 12.50 up to 15.00', () => {
     renderSheet({ total: 12.5 });
 
-    fireEvent.press(screen.getByText('common.next 5'));
+    fireEvent.press(screen.getByText('pos.roundUpTo5'));
 
     // ceil(12.5 / 5) * 5 = 15.00
     expect(screen.getByDisplayValue('15.00')).toBeTruthy();

@@ -124,7 +124,7 @@ export function CartBody(props: CartBodyInternalProps) {
         </ScrollView>
       )}
 
-      <Section style={styles.totals}>
+      <Section style={styles.totals} footer={t('pos.pricesIncludeVat')}>
         <KeyValueRow label={t('common.subtotal')} value={formatMoney(totals.subtotal, currency)} tabular />
         <KeyValueRow label={t('common.vat')} value={formatMoney(totals.vat, currency)} tabular />
         {totals.discountTotal > 0 && (

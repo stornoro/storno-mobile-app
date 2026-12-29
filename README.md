@@ -35,7 +35,7 @@ The screens show demo data from the development fixtures.
 
 ## Features
 
-- Create invoices, proforma invoices, delivery notes, and receipts; cash register / POS with fiscal receipts
+- Create invoices, proforma invoices, delivery notes, and receipts; cash register / POS with receipts
 - Automatic sync with ANAF e-Factura (SPV), received invoices included
 - SPV inbox: ANAF messages (somații, decizii, recipise, certificates) with plain-language summaries, PDF download and push deep links
 - Case files (dosare): rental contracts and yearly returns with deadlines, the "to do / at ANAF / answers" feed, rental portfolio, billing with the tenant and timeline (filing happens on the web or through MCP, where the certificate is)

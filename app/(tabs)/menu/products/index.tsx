@@ -22,11 +22,11 @@ import { useDebouncedValue } from '../../../../src/hooks/useDebouncedValue';
 import { PAGINATION } from '../../../../src/utils/constants';
 import { usePermissions } from '../../../../src/hooks/usePermissions';
 import { P } from '../../../../src/utils/permissions';
-import { formatMoney } from '../../../../src/utils/money';
+import { formatMoney, formatVatRate } from '../../../../src/utils/money';
 
 export default function ProductsScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
   const { can } = usePermissions();
@@ -110,7 +110,7 @@ export default function ProductsScreen() {
       menu.push({ key: 'delete', title: t('common.delete'), destructive: true, onSelect: () => openDeleteModal(item) });
     }
 
-    const subtitle = `${item.code ?? '-'} · ${item.unitOfMeasure} · TVA ${item.vatRate}%`;
+    const subtitle = `${item.code ?? '-'} · ${item.unitOfMeasure} · TVA ${formatVatRate(item.vatRate, i18n.language)}`;
     const price = formatMoney(item.defaultPrice, item.currency);
 
     return (
@@ -127,7 +127,7 @@ export default function ProductsScreen() {
         openSwipeRef={openSwipeableRef}
       />
     );
-  }, [router, t, can]);
+  }, [router, t, can, i18n.language]);
 
   if (isLoading && !data) return <LoadingScreen />;
 

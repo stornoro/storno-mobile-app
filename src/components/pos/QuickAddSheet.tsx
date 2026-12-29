@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { spacing } from '../../theme';
-import { sanitizeDecimal } from '../../utils/money';
+import { formatVatRate, sanitizeDecimal } from '../../utils/money';
 import type { VatRateOption } from '../../api/invoiceDefaults';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -23,7 +23,7 @@ interface QuickAddSheetProps {
 
 export function QuickAddSheet(props: QuickAddSheetProps) {
   const { visible, onClose, onAdd, defaultUnit, vatRates } = props;
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const fallbackVat = vatRates.find((v) => v.default) ?? vatRates[0];
   const [description, setDescription] = useState('');
@@ -93,7 +93,7 @@ export function QuickAddSheet(props: QuickAddSheetProps) {
         {vatRates.map((vr) => (
           <Chip
             key={vr.rate}
-            label={`${vr.rate}%`}
+            label={formatVatRate(vr.rate, i18n.language)}
             selected={vatRate === vr.rate}
             onPress={() => {
               setVatRate(vr.rate);

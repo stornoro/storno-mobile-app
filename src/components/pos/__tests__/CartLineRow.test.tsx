@@ -89,7 +89,7 @@ describe('CartLineRow', () => {
     // formatMoney(10.00, 'RON') in ro-RO locale → "10,00 RON"
     expect(screen.getByText('10,00 RON')).toBeTruthy();
     // VAT label
-    expect(screen.getByText('· 19% TVA')).toBeTruthy();
+    expect(screen.getByText('· 19% common.vat')).toBeTruthy();
     // line total: 2 × 10 = 20 → "20,00 RON"
     expect(screen.getByText('20,00 RON')).toBeTruthy();
   });

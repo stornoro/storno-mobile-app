@@ -107,7 +107,7 @@ export default function ClientsScreen() {
         title={flag ? `${flag} ${item.name}` : item.name}
         subtitle={subtitle}
         amount={hasInvoices ? formatMoney(item.invoiceTotal ?? 0) : undefined}
-        status={hasInvoices ? `${item.invoiceCount} ${t('clients.invoicesLabel')}` : undefined}
+        status={hasInvoices ? t('clients.invoiceCount', { count: item.invoiceCount }) : undefined}
         chevron={!hasInvoices}
         accessibilityLabel={`${item.name}, ${subtitle}`}
         onPress={() => router.push(`/(tabs)/menu/clients/${item.id}`)}

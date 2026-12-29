@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 
 import { spacing, borderRadius, type ThemeColors } from '../../theme';
-import { formatMoney } from '../../utils/money';
+import { formatMoney, formatVatRate } from '../../utils/money';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { IconButton } from '../ui/IconButton';
@@ -34,7 +34,7 @@ export function CartLineRow({
   onEditDiscount,
   onEditPrice,
 }: CartLineRowProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const gross = lineGrossBeforeDiscount(line);
   const lineTotal = lineGrossAfterDiscount(line);
   const hasDiscount = line.discount > 0;
@@ -88,7 +88,7 @@ export function CartLineRow({
             onPress={onEditPrice}
             style={styles.priceBtn}
           />
-          <ThemedText variant="footnote">· {line.vatRate}% TVA</ThemedText>
+          <ThemedText variant="footnote">· {formatVatRate(line.vatRate, i18n.language)} {t('common.vat')}</ThemedText>
           {hasDiscount ? (
             <Chip selected icon="pricetag" label={discountLabel ?? ''} onPress={onEditDiscount} />
           ) : (

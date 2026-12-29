@@ -61,9 +61,9 @@ export default function ClientRecentDocuments({ clientId }: Props) {
   if (!hasCounts) return null;
 
   const parts = [
-    invoiceCount > 0 ? `${invoiceCount} ${t('clients.invoicesLabel')}` : null,
-    deliveryNoteCount > 0 ? `${deliveryNoteCount} ${t('menu.deliveryNotes').toLowerCase()}` : null,
-    receiptCount > 0 ? `${receiptCount} ${t('menu.receipts').toLowerCase()}` : null,
+    invoiceCount > 0 ? t('clients.invoiceCount', { count: invoiceCount }) : null,
+    deliveryNoteCount > 0 ? t('clients.deliveryNoteCount', { count: deliveryNoteCount }) : null,
+    receiptCount > 0 ? t('receipts.receiptCount', { count: receiptCount }) : null,
   ].filter(Boolean);
 
   return (

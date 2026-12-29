@@ -12,6 +12,7 @@ import { spacing } from '../../theme';
 import { useTheme } from '../../hooks/useTheme';
 import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { formatAmount } from './lineItems';
+import { formatVatRate } from '../../utils/money';
 import type { Product } from '../../types';
 
 interface Props {
@@ -23,7 +24,7 @@ interface Props {
 /** Product list for the line editor: search on top, grouped rows below. */
 export function ProductPickerModal({ visible, onClose, onSelect }: Props) {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search, 300);
 
@@ -54,7 +55,7 @@ export function ProductPickerModal({ visible, onClose, onSelect }: Props) {
               <View style={{ backgroundColor: colors.surface }}>
                 <ListRow
                   title={item.name}
-                  subtitle={`${formatAmount(parseFloat(item.defaultPrice) || 0)} ${item.currency} · ${t('common.vat')} ${item.vatRate}% · ${item.unitOfMeasure}`}
+                  subtitle={`${formatAmount(parseFloat(item.defaultPrice) || 0)} ${item.currency} · ${formatVatRate(item.vatRate, i18n.language)} ${t('common.vat')} · ${item.unitOfMeasure}`}
                   chevron
                   onPress={() => onSelect(item)}
                 />

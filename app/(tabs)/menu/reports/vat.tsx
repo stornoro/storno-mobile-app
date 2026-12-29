@@ -11,7 +11,7 @@ import { useCompanyStore } from '../../../../src/stores/companyStore';
 import { LoadingScreen } from '../../../../src/components/ui/LoadingScreen';
 import { EmptyState } from '../../../../src/components/ui/EmptyState';
 import { Button, Chip, IconButton, KeyValueRow, ListRow, Section, SegmentedControl, ThemedText } from '../../../../src/components/ui';
-import { formatMoney } from '../../../../src/utils/money';
+import { formatMoney, formatVatRate } from '../../../../src/utils/money';
 import { formatDate } from '../../../../src/utils/date';
 import { spacing, borderRadius } from '../../../../src/theme';
 import { useTheme } from '../../../../src/hooks/useTheme';
@@ -21,7 +21,7 @@ const TAB_BAR_INSET = 112;
 
 export default function VatReportScreen() {
   const { colors, commonStyles } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const selectedCompanyId = useCompanyStore((s) => s.selectedCompanyId);
   const now = new Date();
   const [year, setYear] = useState(now.getFullYear());
@@ -29,7 +29,7 @@ export default function VatReportScreen() {
   const [mode, setMode] = useState<'month' | 'quarter' | 'year'>('month');
   const [quarterSel, setQuarterSel] = useState(Math.ceil((now.getMonth() + 1) / 3));
   const [direction, setDirection] = useState<'outgoing' | 'incoming' | null>(null);
-  const [finalOnly, setFinalOnly] = useState(false);
+  const [finalOnly, setFinalOnly] = useState(true);
 
   const params = useMemo<VatReportParams>(() => {
     const p: VatReportParams = { year };
@@ -37,7 +37,8 @@ export default function VatReportScreen() {
     else if (mode === 'quarter') p.quarter = quarterSel;
     else p.period = 'year';
     if (direction) p.direction = direction;
-    if (finalOnly) p.finalOnly = 1;
+    // The API leaves drafts out unless finalOnly=0, so send the switch state both ways.
+    p.finalOnly = finalOnly ? 1 : 0;
     return p;
   }, [year, month, quarterSel, mode, direction, finalOnly]);
 
@@ -193,13 +194,13 @@ export default function VatReportScreen() {
 
           <Section title={t('reports.outgoing')}>
             {Object.entries(report.outgoing).map(([rate, bucket]) => (
-              <KeyValueRow key={rate} tabular label={`TVA ${rate}%`} value={formatMoney(bucket.vatAmount)} />
+              <KeyValueRow key={rate} tabular label={`TVA ${formatVatRate(rate, i18n.language)}`} value={formatMoney(bucket.vatAmount)} />
             ))}
           </Section>
 
           <Section title={t('reports.incoming')}>
             {Object.entries(report.incoming).map(([rate, bucket]) => (
-              <KeyValueRow key={rate} tabular label={`TVA ${rate}%`} value={formatMoney(bucket.vatAmount)} />
+              <KeyValueRow key={rate} tabular label={`TVA ${formatVatRate(rate, i18n.language)}`} value={formatMoney(bucket.vatAmount)} />
             ))}
           </Section>
         </>
@@ -227,7 +228,7 @@ export default function VatReportScreen() {
                   <KeyValueRow
                     key={`${c.country}-${r.vatRate}-${r.currency}`}
                     tabular
-                    label={`${i === 0 ? `${c.country} · ` : ''}TVA ${r.vatRate}% · ${r.vatAmount} ${r.currency}`}
+                    label={`${i === 0 ? `${c.country} · ` : ''}TVA ${formatVatRate(r.vatRate, i18n.language)} · ${r.vatAmount} ${r.currency}`}
                     value={eur(r.vatAmountEur)}
                   />
                 )),

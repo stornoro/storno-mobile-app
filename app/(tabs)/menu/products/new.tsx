@@ -22,7 +22,7 @@ import { Icon } from '../../../../src/components/ui/Icon';
 import { IconButton } from '../../../../src/components/ui/IconButton';
 import { ListRow } from '../../../../src/components/ui/ListRow';
 import { Section } from '../../../../src/components/ui/Section';
-import { decimalInput, sanitizeDecimal } from '../../../../src/utils/money';
+import { decimalInput, formatVatRate, sanitizeDecimal } from '../../../../src/utils/money';
 import { SearchInput } from '../../../../src/components/ui/SearchInput';
 import { TextField } from '../../../../src/components/ui/TextField';
 import { ThemedText } from '../../../../src/components/ui/ThemedText';
@@ -46,7 +46,7 @@ const USAGE_OPTIONS = [
 
 export default function NewProductScreen() {
   const { colors } = useTheme();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const queryClient = useQueryClient();
   const selectedCompanyId = useCompanyStore((s) => s.selectedCompanyId);
@@ -237,7 +237,7 @@ export default function NewProductScreen() {
   const uomItem = (defaults?.unitsOfMeasure ?? []).find((u: any) => u.value === unitOfMeasure);
   const uomLabel = uomItem?.label ?? (unitOfMeasure || '-');
   const vatItem = (defaults?.vatRates ?? []).find((v: any) => v.rate === vatRate);
-  const vatLabel = vatItem?.label ?? (vatRate ? `${vatRate}%` : '-');
+  const vatLabel = vatItem?.label ?? (vatRate ? formatVatRate(vatRate, i18n.language) : '-');
   const usageItem = USAGE_OPTIONS.find(u => u.value === usage);
   const usageLabel = usageItem ? t(usageItem.labelKey) : '-';
 

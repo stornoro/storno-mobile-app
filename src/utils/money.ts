@@ -14,6 +14,14 @@ export function formatQuantity(quantity: string | number | null | undefined): st
   return num.toLocaleString('ro-RO', { minimumFractionDigits: 0, maximumFractionDigits: 4 });
 }
 
+/** VAT rate without trailing zeros, in the UI language: "21%", "5,5%" in ro, "5.5%" in en. */
+export function formatVatRate(rate: string | number | null | undefined, language: string = 'ro'): string {
+  const num = typeof rate === 'string' ? parseFloat(rate) : rate;
+  if (num == null || isNaN(num)) return '0%';
+  const locale = language.toLowerCase().startsWith('ro') ? 'ro-RO' : 'en-GB';
+  return num.toLocaleString(locale, { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + '%';
+}
+
 export function formatNumber(num: number): string {
   return num.toLocaleString('ro-RO');
 }

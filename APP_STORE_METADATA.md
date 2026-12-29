@@ -160,7 +160,7 @@ Storno.ro — Invoice the way you want.
 
 **Romanian:**
 ```
-facturare,factura,e-factura,ANAF,SPV,bon fiscal,POS,casa marcat,proforma,TVA,gestiune,SGR,Romania
+facturare,factura,e-factura,ANAF,SPV,bon,POS,casa marcat,proforma,TVA,gestiune,SGR,Romania
 ```
 
 **English:**
