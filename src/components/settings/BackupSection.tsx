@@ -23,6 +23,12 @@ export function BackupSection() {
     try {
       const res = await backupApi.getHistory();
       setHistory(res.data.data);
+      // Backup and restore run in the server's queue: a job started earlier, or from another
+      // device, may still be running. Follow it so its status updates here.
+      const running = res.data.data.find((job) => job.status === 'pending' || job.status === 'processing');
+      if (running) {
+        setCurrentJob((current) => (current && (current.status === 'pending' || current.status === 'processing') ? current : running));
+      }
     } catch {
       // silent
     } finally {

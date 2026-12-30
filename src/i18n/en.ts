@@ -420,6 +420,7 @@ export default {
     exportCsv: 'Export CSV',
     exportZip: 'Export ZIP',
     exportZipStarted: 'ZIP export has been initiated. You will receive a notification when it is ready.',
+    exportNotOnPlan: 'CSV and ZIP export come with the Starter plan and up.',
     markedPaid: 'Invoice marked as paid',
     markedUnpaid: 'Invoice marked as unpaid',
     sendEmail: 'Send by email',
@@ -2503,6 +2504,7 @@ export default {
     moreCompaniesDesc: 'More companies',
     moreUsersDesc: 'More users',
     unlimitedInvoices: 'Unlimited invoices',
+    exportUnavailable: 'CSV exports, accountant XML and invoice archives come with the Starter plan and up.',
   },
   validation: {
     required: 'Required field',

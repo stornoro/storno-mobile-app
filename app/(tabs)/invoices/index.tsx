@@ -17,6 +17,8 @@ import DateTimePicker, { DateTimePickerEvent } from '@react-native-community/dat
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { invoiceApi } from '../../../src/api/invoices';
+import { isPlanLimitError } from '../../../src/utils/apiErrors';
+import { UpgradeModal } from '../../../src/components/shared/UpgradeModal';
 import { useCompanyStore } from '../../../src/stores/companyStore';
 import { useAuthStore } from '../../../src/stores/authStore';
 import { getApiBaseUrl, PAGINATION } from '../../../src/utils/constants';
@@ -188,6 +190,18 @@ export default function InvoiceListScreen() {
 
   const [exportingCsv, setExportingCsv] = useState(false);
   const [exportingZip, setExportingZip] = useState(false);
+  const [showExportUpgrade, setShowExportUpgrade] = useState(false);
+  // Export comes with Starter and up. Until the plan is known the API decides.
+  const canExport = useAuthStore((s) => s.user?.plan?.features?.importExport) !== false;
+
+  // Upgrade prompts stay off iOS (App Store guideline 3.1.1), like UpgradeModal does.
+  function showExportNotOnPlan() {
+    if (Platform.OS === 'ios') {
+      showToast.info(t('invoices.exportNotOnPlan'));
+    } else {
+      setShowExportUpgrade(true);
+    }
+  }
 
   const hasActiveFilters = activeFilter !== 'all' || !!search || !!dateFrom || !!dateTo;
   const hiddenStatusActive = activeFilter !== 'all' && !SEGMENT_KEYS.includes(activeFilter);
@@ -196,6 +210,10 @@ export default function InvoiceListScreen() {
   const anyFilterChip = hiddenStatusActive || !!dateFrom || !!dateTo || currencyActive;
 
   function openExportMenu() {
+    if (!canExport) {
+      showExportNotOnPlan();
+      return;
+    }
     showActionSheet({
       title: 'Export',
       message: hasActiveFilters ? t('invoices.exportFilteredOnly') : undefined,
@@ -244,6 +262,10 @@ export default function InvoiceListScreen() {
         },
       );
 
+      if (result.status === 402) {
+        showExportNotOnPlan();
+        return;
+      }
       if (result.status !== 200) {
         showToast.error(t('error.generic'));
         return;
@@ -270,6 +292,10 @@ export default function InvoiceListScreen() {
       await invoiceApi.exportZip(ids);
       showToast.success(t('invoices.exportZip'), t('invoices.exportZipStarted'));
     } catch (err) {
+      if (isPlanLimitError(err)) {
+        showExportNotOnPlan();
+        return;
+      }
       console.warn('[ZIP Export]', err);
       showToast.error(t('error.generic'));
     } finally {
@@ -1012,6 +1038,12 @@ export default function InvoiceListScreen() {
         visible={qrPayOpen}
         invoices={qrPayWithIban}
         onClose={() => setQrPayOpen(false)}
+      />
+
+      <UpgradeModal
+        visible={showExportUpgrade}
+        onClose={() => setShowExportUpgrade(false)}
+        description={t('upgrade.exportUnavailable')}
       />
     </View>
   );

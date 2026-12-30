@@ -14,6 +14,8 @@ interface UpgradeModalProps {
   feature?: string;
   /** Current limit value, e.g. 1 */
   currentLimit?: number;
+  /** Replaces the subtitle, for a feature the plan lacks rather than a limit reached */
+  description?: string;
 }
 
 const PLAN_LABELS: Record<string, string> = {
@@ -32,7 +34,7 @@ function getNextPlan(current: string): { label: string; key: string } | null {
   return null;
 }
 
-export function UpgradeModal({ visible, onClose, feature, currentLimit }: UpgradeModalProps) {
+export function UpgradeModal({ visible, onClose, feature, currentLimit, description }: UpgradeModalProps) {
   // Hide upgrade prompts entirely on iOS (App Store guideline 3.1.1)
   if (Platform.OS === 'ios') {
     return null;
@@ -76,6 +78,9 @@ export function UpgradeModal({ visible, onClose, feature, currentLimit }: Upgrad
     if (!features.realtimeNotifications) {
       upgradeFeatures.push({ icon: 'notifications-outline', text: t('plan.realtimeNotifications') });
     }
+    if (!features.importExport) {
+      upgradeFeatures.push({ icon: 'download-outline', text: t('plan.feature.importExport') });
+    }
   }
 
   return (
@@ -89,7 +94,7 @@ export function UpgradeModal({ visible, onClose, feature, currentLimit }: Upgrad
 
           <ThemedText variant="title" style={styles.centered}>{t('upgrade.planLimitReached')}</ThemedText>
           <ThemedText variant="secondary" style={[styles.centered, styles.subtitle]}>
-            {feature ? t('upgrade.featureLimit', { feature }) : t('upgrade.upgradeToContinue')}
+            {description || (feature ? t('upgrade.featureLimit', { feature }) : t('upgrade.upgradeToContinue'))}
           </ThemedText>
 
           <View style={styles.planRow}>

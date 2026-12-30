@@ -421,6 +421,7 @@ export default {
     exportCsv: 'Export CSV',
     exportZip: 'Export ZIP',
     exportZipStarted: 'Exportul ZIP a fost inițiat. Veți primi o notificare când este gata.',
+    exportNotOnPlan: 'Exportul CSV și ZIP este inclus de la planul Starter.',
     markedPaid: 'Factura marcată ca plătită',
     markedUnpaid: 'Factura marcată ca neplătită',
     sendEmail: 'Trimite pe email',
@@ -2535,6 +2536,7 @@ export default {
     moreCompaniesDesc: 'Mai multe companii',
     moreUsersDesc: 'Mai multi utilizatori',
     unlimitedInvoices: 'Facturi nelimitate',
+    exportUnavailable: 'Exporturile CSV, XML-ul pentru contabil și arhivele de facturi sunt incluse de la planul Starter.',
   },
   validation: {
     required: 'Câmp obligatoriu',
