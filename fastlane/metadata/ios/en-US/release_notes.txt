@@ -1,1 +1,1 @@
-Fixes for app start and for saving settings.
+Fixes for POS sales, exports and backup.
