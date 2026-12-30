@@ -15,6 +15,7 @@ export interface TeamMember {
   isActive: boolean;
   joinedAt: string;
   allowedCompanies: { id: string; name: string; cif: number }[];
+  companyAccessRestricted?: boolean;
   isCurrentUser: boolean;
   isSuperAdmin: boolean;
   permissions: string[];

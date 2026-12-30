@@ -241,7 +241,9 @@ export default function TeamScreen() {
           const last = index === members.length - 1;
           const extra = item.allowedCompanies.length > 0
             ? ` · ${t('team.restrictedCompanies', { count: item.allowedCompanies.length })}`
-            : '';
+            : item.companyAccessRestricted
+              ? ` · ${t('team.noCompanies')}`
+              : '';
           return (
             <ContextMenuWrapper actions={memberActions}>
               <View

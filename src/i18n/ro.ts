@@ -2291,6 +2291,7 @@ export default {
     removeError: 'Eroare la dezactivare',
     cannotChangeSelf: 'Nu vă puteți modifica propriul rol',
     allCompanies: 'Toate companiile',
+    noCompanies: 'Nicio companie',
     restrictedCompanies_one: '{{count}} companie',
     restrictedCompanies_few: '{{count}} companii',
     restrictedCompanies_other: '{{count}} companii',

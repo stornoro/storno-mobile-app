@@ -167,7 +167,11 @@ export default function EditMemberScreen() {
       await teamApi.updateMember(member.id, {
         role,
         isActive,
-        ...(showCompanyRestrictions ? { allowedCompanies: selectedCompanyIds } : {}),
+        // Sent only when changed: an empty list means every company, so re-sending the empty
+        // list of a member whose companies were deleted would open all of them.
+        ...(showCompanyRestrictions && !sameCompanies(selectedCompanyIds, member.allowedCompanies.map((c) => c.id))
+          ? { allowedCompanies: selectedCompanyIds }
+          : {}),
         permissions: useCustomPermissions ? customPermissions : null,
       });
       qc.invalidateQueries({ queryKey: ['team-members'] });
@@ -310,3 +314,7 @@ const styles = StyleSheet.create({
   },
   disabled: { opacity: 0.5 },
 });
+
+function sameCompanies(a: string[], b: string[]): boolean {
+  return a.length === b.length && [...a].sort().join() === [...b].sort().join();
+}

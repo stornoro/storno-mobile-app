@@ -2264,6 +2264,7 @@ export default {
     removeError: 'Error deactivating member',
     cannotChangeSelf: 'You cannot change your own role',
     allCompanies: 'All companies',
+    noCompanies: 'No company',
     restrictedCompanies_one: '{{count}} company',
     restrictedCompanies_other: '{{count}} companies',
     selectCompanies: 'Select companies',
